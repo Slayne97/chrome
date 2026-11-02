@@ -5,17 +5,17 @@
 
 # ─────────────────────────────────────────────────────────────── dark
 
-[ramp]  # ink to chrome: raw, burnt, polished; uneven on purpose, fine in the shadows
-VOID   = { hex = "#070B11", role = "deepest; window chrome behind everything", source = "her hair" }
-INK    = { hex = "#0B0F15", role = "Heavy editor bed", source = "the visor" }
-GRAPHITE  = { hex = "#11151B", role = "Medium editor bed; Heavy widgets", source = "the city to her left, in shadow" }
-IRON   = { hex = "#1A1E24", role = "Medium widgets; Heavy inputs and selected rows", source = "her hair, catching light" }
-STEEL  = { hex = "#2C3036", role = "Medium inputs; indent guides, scrollbar, rules", source = "the city to her right, lit" }
-ASH    = { hex = "#53585C", role = "comments, line numbers, fold marks; Medium borders", source = "her neck, in shadow" }
-SMOKE  = { hex = "#7A7E84", role = "operators, punctuation, inactive tabs, untracked files", source = "the turn of her neck" }
+[ramp]  # the night around her, then her skin; uneven on purpose, fine in the shadows
+VOID     = { hex = "#070B11", role = "deepest; window chrome behind everything", source = "her hair" }
+VISOR    = { hex = "#0B0F15", role = "Heavy editor bed", source = "the visor" }
+ALLEY    = { hex = "#11151B", role = "Medium editor bed; Heavy widgets", source = "the city to her left, in shadow" }
+STRAND   = { hex = "#1A1E24", role = "Medium widgets; Heavy inputs and selected rows", source = "her hair, catching light" }
+STEEL    = { hex = "#2C3036", role = "Medium inputs; indent guides, scrollbar, rules", source = "the city to her right, lit" }
+SHADE    = { hex = "#53585C", role = "comments, line numbers, fold marks; Medium borders", source = "her neck, in shadow" }
+SMOKE    = { hex = "#7A7E84", role = "operators, punctuation, inactive tabs, untracked files", source = "the turn of her neck" }
 TITANIUM = { hex = "#999FA3", role = "parameters, dimmed prose", source = "her right cheek, in half-light" }
-PLATINUM  = { hex = "#C5C9CF", role = "body text, cursor", source = "her chin" }
-CHROME = { hex = "#DADEE1", role = "brightest; active tab, bold, h1", source = "her left cheek, lit" }
+PLATINUM = { hex = "#C5C9CF", role = "body text, cursor", source = "her chin" }
+CHROME   = { hex = "#DADEE1", role = "brightest; active tab, bold, h1", source = "her left cheek, lit" }
 
 [accent.neon]  # the only thing that glows; rationed
 NEON_DIM    = { hex = "#1FAE66", role = "selection wash, buttons, links" }
@@ -23,8 +23,8 @@ NEON        = { hex = "#35F293", role = "keywords, tags, list bullets, active ta
 NEON_BRIGHT = { hex = "#5BFFAD", role = "functions, h1" }
 
 [accent.mono]  # glints where Neon glows; a whisper of blue so it does not read as dead grey
-GLINT_DIM   = { hex = "#AAADB0", role = "selection wash, buttons, links" }
-GLINT       = { hex = "#EDF1F4", role = "keywords, tags, list bullets, active tab border" }
+GLINT_DIM    = { hex = "#AAADB0", role = "selection wash, buttons, links" }
+GLINT        = { hex = "#EDF1F4", role = "keywords, tags, list bullets, active tab border" }
 GLINT_BRIGHT = { hex = "#F8FBFF", role = "functions, h1" }
 
 [ansi]  # desaturated to sit inside the greyscale; does not vary with the accent
@@ -56,15 +56,15 @@ GIT_ADDED    = { hex = "#699964", role = "added files, gutter, diff wash" }
 # contrast on SMOG. Changing a dark colour does not update its twin.
 
 [light.sky]  # the city sky by day, in CHROME's tint; bed held at L* 84 because whiter glared
-HAZE = { hex = "#D5D7DB", role = "window chrome" }
-SMOG  = { hex = "#CFD2D6", role = "editor bed" }
-STEAM   = { hex = "#C6C8CC", role = "hovers, suggest widget, line highlight" }
+HAZE     = { hex = "#D5D7DB", role = "window chrome" }
+SMOG     = { hex = "#CFD2D6", role = "editor bed" }
+STEAM    = { hex = "#C6C8CC", role = "hovers, suggest widget, line highlight" }
 OVERCAST = { hex = "#B0B3B6", role = "inputs, selected rows; indent guides, scrollbar" }
-STORM = { hex = "#848589", role = "borders" }
+STORM    = { hex = "#848589", role = "borders" }
 
-[light.ramp]  # ASH, SMOKE and TITANIUM sit too close to SMOG to do their dark jobs
-ASH_DAY    = { hex = "#4A4E52", role = "parameters, sidebar, quotes" }
-SMOKE_DAY  = { hex = "#62666C", role = "operators, punctuation, inactive tabs" }
+[light.ramp]  # SHADE, SMOKE and TITANIUM sit too close to SMOG to do their dark jobs
+SHADE_DAY    = { hex = "#4A4E52", role = "parameters, sidebar, quotes" }
+SMOKE_DAY    = { hex = "#62666C", role = "operators, punctuation, inactive tabs" }
 TITANIUM_DAY = { hex = "#81878A", role = "comments, line numbers, fold marks" }
 
 [light.accent.neon]  # the glow does not survive daylight; the hue does

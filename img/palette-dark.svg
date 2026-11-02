@@ -8,17 +8,17 @@
 <text x="32.0" y="170.0" fill="#7A7E84" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 3</text>
 <rect x="115.6" y="58" width="73.6" height="56" fill="#0B0F15"/>
 <rect x="116.1" y="58.5" width="72.6" height="55" fill="none" stroke="#2C3036" stroke-width="1"/>
-<text x="115.6" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">INK</text>
+<text x="115.6" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">VISOR</text>
 <text x="115.6" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#0B0F15</text>
 <text x="115.6" y="170.0" fill="#7A7E84" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 4</text>
 <rect x="199.2" y="58" width="73.6" height="56" fill="#11151B"/>
 <rect x="199.7" y="58.5" width="72.6" height="55" fill="none" stroke="#2C3036" stroke-width="1"/>
-<text x="199.2" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">GRAPHITE</text>
+<text x="199.2" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ALLEY</text>
 <text x="199.2" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#11151B</text>
 <text x="199.2" y="170.0" fill="#7A7E84" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 7</text>
 <rect x="282.8" y="58" width="73.6" height="56" fill="#1A1E24"/>
 <rect x="283.3" y="58.5" width="72.6" height="55" fill="none" stroke="#2C3036" stroke-width="1"/>
-<text x="282.8" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">IRON</text>
+<text x="282.8" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">STRAND</text>
 <text x="282.8" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#1A1E24</text>
 <text x="282.8" y="170.0" fill="#7A7E84" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 11</text>
 <rect x="366.4" y="58" width="73.6" height="56" fill="#2C3036"/>
@@ -28,7 +28,7 @@
 <text x="366.4" y="170.0" fill="#7A7E84" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 20</text>
 <rect x="450.0" y="58" width="73.6" height="56" fill="#53585C"/>
 <rect x="450.5" y="58.5" width="72.6" height="55" fill="none" stroke="#2C3036" stroke-width="1"/>
-<text x="450.0" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ASH</text>
+<text x="450.0" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SHADE</text>
 <text x="450.0" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#53585C</text>
 <text x="450.0" y="170.0" fill="#7A7E84" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 37</text>
 <rect x="533.6" y="58" width="73.6" height="56" fill="#7A7E84"/>

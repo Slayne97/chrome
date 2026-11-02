@@ -20,8 +20,9 @@ Palette
 
 ![Palette light](img/palette-light.svg)
 
-The dark greys run from `INK` to `CHROME`: raw material, then ash and smoke, then
-polished metal. The light ones are the city sky by day.
+The dark greys are named for where they live in the wallpaper: the night around
+her first, then her skin, from `SHADE` up to `CHROME`. The light ones are the city
+sky by day.
 
 Every value is typed once, in [`chrome.toml`](chrome.toml). `scripts/ricetheme`
 builds every theme and image from it; nothing generated is edited by hand.
@@ -37,8 +38,8 @@ Every theme is one backdrop crossed with one accent.
 | **Medium** | `Chrome Medium Neon` | `Chrome Medium Mono` |
 | **Light**  | `Chrome Light Neon`  | `Chrome Light Mono`  |
 
-- **Heavy:** the editor sits on `INK`, the second-darkest grey.
-- **Medium:** Heavy shifted one grey up, so the editor sits on `GRAPHITE`.
+- **Heavy:** the editor sits on `VISOR`, the second-darkest grey.
+- **Medium:** Heavy shifted one grey up, so the editor sits on `ALLEY`.
 - **Light:** the same steps on the daylight greys. The editor sits on `SMOG`, held at L\* 84 because a whiter bed glared.
 - **Neon:** cyberpunk green, the one colour that glows. It marks syntax and anything you can act on.
 - **Mono:** no hue at all; the accent glints where Neon glows. Literals and types separate by lightness and italics.
@@ -98,7 +99,7 @@ came later and was built around the greys.
 The curve is still the look: `scripts/ricechrome FILE` grades any image or video
 with it, and needs `ffmpeg`. Every grey is matched back to a part of the graded
 frame. The text greys are her skin: `CHROME` her lit left cheek, `PLATINUM` her
-chin, `TITANIUM` her right cheek in half-light, `SMOKE` the turn of her neck, `ASH`
-the shadow on it. The surfaces are what surrounds her: `VOID` her hair, `INK` the
-visor, `GRAPHITE` the city to her left, `IRON` her hair where it catches light,
+chin, `TITANIUM` her right cheek in half-light, `SMOKE` the turn of her neck, `SHADE`
+the shadow on it. The surfaces are what surrounds her: `VOID` her hair, `VISOR` the
+visor, `ALLEY` the city to her left, `STRAND` her hair where it catches light,
 `STEEL` the city to her right.

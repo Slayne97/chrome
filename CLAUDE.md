@@ -29,12 +29,12 @@ dark steps at 2 L\* or more where a surface sits on another, or the edge disappe
 1. Edit `chrome.toml`.
 2. If it has a `_DAY` twin, re-derive the twin: same OKLCH hue and chroma, lightness lowered until it hits the target below on `SMOG`. Twins never update themselves.
 3. Run `scripts/ricetheme` and commit the toml, `themes/` and `img/` together.
-4. If it is one of the bar greys (`IRON`…`PLATINUM`, `CHROME`, `VOID`), dotfiles' `themes/starship/chrome.toml` and `themes/statusline/chrome.sh` hard-code it. Update both.
+4. If it is one of the bar greys (`STRAND`…`PLATINUM`, `CHROME`, `VOID`), dotfiles' `themes/starship/chrome.toml` and `themes/statusline/chrome.sh` hard-code it. Update both.
 
 | Twin | Target on `SMOG` |
 |---|---|
 | `NEON_DIM_DAY` / `NEON_DAY` / `NEON_BRIGHT_DAY` | 4.6 / 6.0 / 7.6:1 |
-| `ASH_DAY` / `SMOKE_DAY` / `TITANIUM_DAY` | 5.5 / 3.8 / 2.4:1 |
+| `SHADE_DAY` / `SMOKE_DAY` / `TITANIUM_DAY` | 5.5 / 3.8 / 2.4:1 |
 | `ANSI_*_DAY` / `ANSI_*_HI_DAY` | 5 / 7.5:1 — bright is darker, since VS Code draws bold in bright |
 | `ERROR_DAY`, `WARN_DAY`, `OK_DAY` | 4.6:1, the most yellow and green reach before turning brown |
 | `GIT_DELETED_DAY` / `GIT_MODIFIED_DAY` / `GIT_ADDED_DAY` | 4.1 / 4.6 / 4.6:1 |
@@ -42,15 +42,15 @@ dark steps at 2 L\* or more where a surface sits on another, or the edge disappe
 ## Rules in the code
 
 - Text colour comes from the backdrop's mode through `INKS`. Never put a ramp colour like `p.PLATINUM` straight into `build()`, `kde_scheme()` or the Konsole loop: right in dark, wrong in light.
-- The ramp is unevenly spaced on purpose: `VOID`→`STEEL` steps +1.3, +2.4, +4.5, +8.6 L\*, `ASH` upward +16, +12, +16, +7.
+- The ramp is unevenly spaced on purpose: `VOID`→`STEEL` steps +1.3, +2.4, +4.5, +8.6 L\*, `SHADE` upward +16, +12, +16, +7.
 - Plasma runs opposite to an editor: `bed` is View, `raise1` Window, `raise2` Button.
 
 ## Naming
 
 The display name is `Chrome <Backdrop> <Accent>`, e.g. `Chrome Medium Neon`. `kdeglobals` and VS Code's `workbench.colorTheme` store that string, so **it never changes** — renaming silently unselects the theme.
 
-Colour names follow the theme: dark greys run `INK` → `CHROME` (raw, burnt, polished), light surfaces are the
-daylight sky, light-mode twins end in `_DAY`. Names that state a role (`NEON`, `ANSI_*`, `ERROR`, `GIT_*`) stay plain.
+Colour names follow the wallpaper: dark greys are named for their `source`, the night around her (`VOID`…`STEEL`)
+then her skin (`SHADE`…`CHROME`). Light surfaces are the daylight sky, light-mode twins end in `_DAY`. Names that state a role (`NEON`, `ANSI_*`, `ERROR`, `GIT_*`) stay plain.
 
 Filenames follow each app, and getting one wrong breaks resolution:
 

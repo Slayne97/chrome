@@ -29,7 +29,7 @@
 <text x="32.0" y="212.0" fill="#62666C" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">TEXT GREYS AND NEON, DARKENED FOR DAYLIGHT</text>
 <rect x="32.0" y="226" width="129.3" height="56" fill="#4A4E52"/>
 <rect x="32.5" y="226.5" width="128.3" height="55" fill="none" stroke="#848589" stroke-width="1"/>
-<text x="32.0" y="302.0" fill="#0B0F15" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ASH_DAY</text>
+<text x="32.0" y="302.0" fill="#0B0F15" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SHADE_DAY</text>
 <text x="32.0" y="320.0" fill="#4A4E52" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#4A4E52</text>
 <text x="32.0" y="338.0" fill="#62666C" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 33</text>
 <rect x="171.3" y="226" width="129.3" height="56" fill="#62666C"/>

@@ -74,14 +74,14 @@ dark = sheet([
     ("accents  ·  neon and mono", 6, pick(*T["accent"]["neon"], *T["accent"]["mono"])),
     ("terminal", 6, ansi("")),
     ("diagnostics and git", 6, pick(*T["diagnostic"], *T["git"])),
-], dict(bed=C["INK"], edge=C["STEEL"], label=C["SMOKE"], name=C["CHROME"], hex=C["TITANIUM"], meta=C["SMOKE"]))
+], dict(bed=C["VISOR"], edge=C["STEEL"], label=C["SMOKE"], name=C["CHROME"], hex=C["TITANIUM"], meta=C["SMOKE"]))
 
 light = sheet([
     ("daylight surfaces", 6, pick(*T["light"]["sky"])),
     ("text greys and neon, darkened for daylight", 6, pick(*T["light"]["ramp"], *T["light"]["accent"]["neon"])),
     ("terminal", 6, ansi("_DAY")),
     ("diagnostics and git", 6, pick(*T["light"]["diagnostic"], *T["light"]["git"])),
-], dict(bed=C["SMOG"], edge=C["STORM"], label=C["SMOKE_DAY"], name=C["INK"], hex=C["ASH_DAY"], meta=C["SMOKE_DAY"]))
+], dict(bed=C["SMOG"], edge=C["STORM"], label=C["SMOKE_DAY"], name=C["VISOR"], hex=C["SHADE_DAY"], meta=C["SMOKE_DAY"]))
 
 # The ramp along the bottom, one short Neon line: grey everywhere, one thing glows.
 BH, STRIP = 220, 24
@@ -90,7 +90,7 @@ banner = "\n".join([
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{BH}" viewBox="0 0 {W} {BH}">',
     f'<clipPath id="r"><rect width="{W}" height="{BH}" rx="12"/></clipPath>',
     f'<g clip-path="url(#r)">',
-    f'<rect width="{W}" height="{BH}" fill="{C["INK"]}"/>',
+    f'<rect width="{W}" height="{BH}" fill="{C["VISOR"]}"/>',
     *(f'<rect x="{i * band:.1f}" y="{BH - STRIP}" width="{band + .5:.1f}" height="{STRIP}" fill="{hx}"/>'
       for i, hx in enumerate(C[n] for n in T["ramp"])),
     "</g>",
