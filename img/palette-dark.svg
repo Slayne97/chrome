@@ -26,11 +26,11 @@
 <text x="366.4" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">STEEL</text>
 <text x="366.4" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#2B3035</text>
 <text x="366.4" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 20</text>
-<rect x="450.0" y="58" width="73.6" height="56" fill="#4F5459"/>
+<rect x="450.0" y="58" width="73.6" height="56" fill="#53585C"/>
 <rect x="450.5" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
 <text x="450.0" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ASH</text>
-<text x="450.0" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#4F5459</text>
-<text x="450.0" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 35</text>
+<text x="450.0" y="152.0" fill="#999FA3" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#53585C</text>
+<text x="450.0" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 37</text>
 <rect x="533.6" y="58" width="73.6" height="56" fill="#787D83"/>
 <rect x="534.1" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
 <text x="533.6" y="134.0" fill="#DADEE1" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SMOKE</text>

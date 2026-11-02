@@ -16,7 +16,7 @@
     "editor.findMatchHighlightBackground": "#00673844",
     "editorCursor.foreground": "#2B3035",
     "editorLineNumber.foreground": "#81878A",
-    "editorLineNumber.activeForeground": "#4A4E53",
+    "editorLineNumber.activeForeground": "#4A4E52",
     "editorWhitespace.foreground": "#B0B3B6",
     "editorIndentGuide.background1": "#B0B3B6",
     "editorIndentGuide.activeBackground1": "#81878A",
@@ -43,7 +43,7 @@
     "diffEditor.removedLineBackground": "#86535914",
     "diffEditor.removedTextBackground": "#8653591F",
     "sideBar.background": "#CFD2D6",
-    "sideBar.foreground": "#4A4E53",
+    "sideBar.foreground": "#4A4E52",
     "sideBar.border": "#848589",
     "sideBarSectionHeader.background": "#CFD2D6",
     "sideBarTitle.foreground": "#2B3035",
@@ -59,7 +59,7 @@
     "titleBar.inactiveForeground": "#81878A",
     "titleBar.border": "#D5D7DB",
     "statusBar.background": "#D5D7DB",
-    "statusBar.foreground": "#4A4E53",
+    "statusBar.foreground": "#4A4E52",
     "statusBar.border": "#D5D7DB",
     "statusBar.noFolderBackground": "#D5D7DB",
     "statusBar.debuggingBackground": "#006738",
@@ -223,7 +223,7 @@
         "support.class"
       ],
       "settings": {
-        "foreground": "#4A4E53"
+        "foreground": "#4A4E52"
       }
     },
     {
@@ -242,7 +242,7 @@
         "variable.parameter"
       ],
       "settings": {
-        "foreground": "#4A4E53"
+        "foreground": "#4A4E52"
       }
     },
     {
@@ -272,7 +272,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#4A4E53"
+        "foreground": "#4A4E52"
       }
     },
     {
@@ -422,7 +422,7 @@
         "markup.quote.markdown"
       ],
       "settings": {
-        "foreground": "#4A4E53",
+        "foreground": "#4A4E52",
         "fontStyle": "italic"
       }
     },

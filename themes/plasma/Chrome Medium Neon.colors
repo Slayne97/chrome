@@ -33,7 +33,7 @@ DecorationHover=91,255,173
 
 [Colors:Button]
 BackgroundNormal=43,48,53
-BackgroundAlternate=79,84,89
+BackgroundAlternate=83,88,92
 ForegroundNormal=199,202,207
 ForegroundInactive=120,125,131
 ForegroundActive=218,222,225
@@ -93,10 +93,10 @@ activeForeground=218,222,225
 activeBlend=53,242,147
 inactiveBackground=16,20,25
 inactiveForeground=120,125,131
-inactiveBlend=79,84,89
+inactiveBlend=83,88,92
 
 [ColorEffects:Disabled]
-Color=79,84,89
+Color=83,88,92
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0.5

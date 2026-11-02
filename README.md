@@ -97,4 +97,5 @@ came later and was built around the greys.
 
 The curve is still the look: `scripts/ricechrome FILE` grades any image or video
 with it, and needs `ffmpeg`. The greys are matched back to parts of the graded
-frame. `CHROME` is her lit left cheek, `TITANIUM` her right one in half-light.
+frame. `CHROME` is her lit left cheek, `TITANIUM` her right one in half-light,
+`ASH` the shadow on her neck.

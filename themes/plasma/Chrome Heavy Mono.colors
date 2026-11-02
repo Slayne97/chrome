@@ -96,7 +96,7 @@ inactiveForeground=120,125,131
 inactiveBlend=43,48,53
 
 [ColorEffects:Disabled]
-Color=79,84,89
+Color=83,88,92
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0.5

@@ -11,7 +11,7 @@ INK    = { hex = "#0A0D13", role = "Heavy editor bed" }
 GRAPHITE  = { hex = "#101419", role = "Medium editor bed; Heavy widgets" }
 IRON   = { hex = "#191E23", role = "Medium widgets; Heavy inputs and selected rows" }
 STEEL  = { hex = "#2B3035", role = "Medium inputs; indent guides, scrollbar, rules" }
-ASH    = { hex = "#4F5459", role = "comments, line numbers, fold marks; Medium borders" }
+ASH    = { hex = "#53585C", role = "comments, line numbers, fold marks; Medium borders", source = "her neck, in shadow" }
 SMOKE  = { hex = "#787D83", role = "operators, punctuation, inactive tabs, untracked files" }
 TITANIUM = { hex = "#999FA3", role = "parameters, dimmed prose", source = "her right cheek, in half-light" }
 PLATINUM  = { hex = "#C7CACF", role = "body text, cursor" }
@@ -63,7 +63,7 @@ OVERCAST = { hex = "#B0B3B6", role = "inputs, selected rows; indent guides, scro
 STORM = { hex = "#848589", role = "borders" }
 
 [light.ramp]  # ASH, SMOKE and TITANIUM sit too close to SMOG to do their dark jobs
-ASH_DAY    = { hex = "#4A4E53", role = "parameters, sidebar, quotes" }
+ASH_DAY    = { hex = "#4A4E52", role = "parameters, sidebar, quotes" }
 SMOKE_DAY  = { hex = "#62666C", role = "operators, punctuation, inactive tabs" }
 TITANIUM_DAY = { hex = "#81878A", role = "comments, line numbers, fold marks" }
 

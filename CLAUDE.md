@@ -41,7 +41,7 @@ Greys are being matched one by one to parts of the wallpaper; `source` names the
 ## Rules in the code
 
 - Text colour comes from the backdrop's mode through `INKS`. Never put a ramp colour like `p.PLATINUM` straight into `build()`, `kde_scheme()` or the Konsole loop: right in dark, wrong in light.
-- The ramp is unevenly spaced on purpose: `VOID`→`STEEL` steps +1.5, +2.5, +4.8, +8.6 L\*, `ASH` upward +17, +13, +16, +7 since `CHROME` moved to her lit cheek.
+- The ramp is unevenly spaced on purpose: `VOID`→`STEEL` steps +1.5, +2.5, +4.8, +8.6 L\*, `ASH` upward +15, +13, +16, +7 since the greys moved to the wallpaper samples.
 - Plasma runs opposite to an editor: `bed` is View, `raise1` Window, `raise2` Button.
 
 ## Naming
