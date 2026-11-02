@@ -48,10 +48,10 @@ DecorationHover=0,67,39
 [Colors:Selection]
 BackgroundNormal=0,84,45
 BackgroundAlternate=0,103,56
-ForegroundNormal=239,241,245
+ForegroundNormal=218,222,225
 ForegroundInactive=199,202,207
-ForegroundActive=239,241,245
-ForegroundLink=239,241,245
+ForegroundActive=218,222,225
+ForegroundLink=218,222,225
 ForegroundVisited=199,202,207
 ForegroundNegative=159,50,66
 ForegroundNeutral=110,86,0
@@ -96,7 +96,7 @@ inactiveForeground=98,102,108
 inactiveBlend=132,133,137
 
 [ColorEffects:Disabled]
-Color=131,134,140
+Color=129,135,138
 ColorAmount=0
 ColorEffect=0
 ContrastAmount=0.5

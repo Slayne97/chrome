@@ -1,6 +1,7 @@
 # Chrome: every colour in the palette, typed once.
 # Dark is the original; [light.*] holds the twins the light themes use.
 # Values only. L*, contrast and previews are computed from these, never stored.
+# `source` is the part of the wallpaper a colour was sampled from.
 
 # ─────────────────────────────────────────────────────────────── dark
 
@@ -12,9 +13,9 @@ IRON   = { hex = "#191E23", role = "Medium widgets; Heavy inputs and selected ro
 STEEL  = { hex = "#2B3035", role = "Medium inputs; indent guides, scrollbar, rules" }
 ASH    = { hex = "#4F5459", role = "comments, line numbers, fold marks; Medium borders" }
 SMOKE  = { hex = "#787D83", role = "operators, punctuation, inactive tabs, untracked files" }
-TITANIUM = { hex = "#9FA2A8", role = "parameters, dimmed prose" }
+TITANIUM = { hex = "#999FA3", role = "parameters, dimmed prose", source = "her right cheek, in half-light" }
 PLATINUM  = { hex = "#C7CACF", role = "body text, cursor" }
-CHROME = { hex = "#EFF1F5", role = "brightest; active tab, bold, h1" }
+CHROME = { hex = "#DADEE1", role = "brightest; active tab, bold, h1", source = "her left cheek, lit" }
 
 [accent.neon]  # the only thing that glows; rationed
 NEON_DIM    = { hex = "#1FAE66", role = "selection wash, buttons, links" }
@@ -64,7 +65,7 @@ STORM = { hex = "#848589", role = "borders" }
 [light.ramp]  # ASH, SMOKE and TITANIUM sit too close to SMOG to do their dark jobs
 ASH_DAY    = { hex = "#4A4E53", role = "parameters, sidebar, quotes" }
 SMOKE_DAY  = { hex = "#62666C", role = "operators, punctuation, inactive tabs" }
-TITANIUM_DAY = { hex = "#83868C", role = "comments, line numbers, fold marks" }
+TITANIUM_DAY = { hex = "#81878A", role = "comments, line numbers, fold marks" }
 
 [light.accent.neon]  # the glow does not survive daylight; the hue does
 NEON_DIM_DAY    = { hex = "#006738", role = "selection wash, buttons, links" }

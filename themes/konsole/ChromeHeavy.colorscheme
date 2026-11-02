@@ -11,7 +11,7 @@ Color=5,8,13
 Color=199,202,207
 
 [ForegroundIntense]
-Color=239,241,245
+Color=218,222,225
 
 [ForegroundFaint]
 Color=120,125,131
@@ -83,7 +83,7 @@ Color=119,175,181
 Color=199,202,207
 
 [Color7Intense]
-Color=239,241,245
+Color=218,222,225
 
 [Color7Faint]
 Color=199,202,207

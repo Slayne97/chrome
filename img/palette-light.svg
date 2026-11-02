@@ -37,10 +37,10 @@
 <text x="171.3" y="302.0" fill="#0A0D13" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SMOKE_DAY</text>
 <text x="171.3" y="320.0" fill="#4A4E53" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#62666C</text>
 <text x="171.3" y="338.0" fill="#62666C" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 43</text>
-<rect x="310.7" y="226" width="129.3" height="56" fill="#83868C"/>
+<rect x="310.7" y="226" width="129.3" height="56" fill="#81878A"/>
 <rect x="311.2" y="226.5" width="128.3" height="55" fill="none" stroke="#848589" stroke-width="1"/>
 <text x="310.7" y="302.0" fill="#0A0D13" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">TITANIUM_DAY</text>
-<text x="310.7" y="320.0" fill="#4A4E53" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#83868C</text>
+<text x="310.7" y="320.0" fill="#4A4E53" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#81878A</text>
 <text x="310.7" y="338.0" fill="#62666C" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 56</text>
 <rect x="450.0" y="226" width="129.3" height="56" fill="#006738"/>
 <rect x="450.5" y="226.5" width="128.3" height="55" fill="none" stroke="#848589" stroke-width="1"/>

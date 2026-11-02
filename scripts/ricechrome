@@ -2,16 +2,12 @@
 """Grade an image or video with the Chrome greys. Colours only.
 
 Geometry is never touched: resolution, frame rate, duration and audio pass through.
-The curve is chrome.toml's ten greys, so a tuned grey regrades the next wallpaper.
+The curve is the original grade, fixed: the palette is sampled from what it makes.
 """
-import argparse, glob, os, pathlib, subprocess, sys, tomllib
+import argparse, glob, os, pathlib, subprocess, sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-# Where each grey sat on the original wallpaper curve, darkest to lightest.
-STOPS = (0.00, 0.05, 0.11, 0.18, 0.27, 0.40, 0.53, 0.66, 0.82, 1.00)
-RAMP = tomllib.loads((ROOT / "chrome.toml").read_text())["ramp"]
-GRADE = os.environ.get("GRADE") or " ".join(
-    f"{at}/{v['hex']}" for at, v in zip(STOPS, RAMP.values(), strict=True))
+# The Chrome look. Palette tweaks never change it.
+GRADE = os.environ.get("GRADE", "0/#06080E 0.25/#262B30 0.6/#8E9298 1/#EFF2F5")
 IMAGE_FORMATS = ("png_pipe", "image2", "jpeg_pipe", "webp_pipe", "bmp_pipe", "tiff_pipe")
 VIDEO_EXT = {".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v", ".gif"}
 

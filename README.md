@@ -95,6 +95,6 @@ darks and far apart in the lights, then frozen. That is where the uneven spacing
 comes from. Everything else (the accents, the terminal colours, the light twins)
 came later and was built around the greys.
 
-The curve is history now. The ten greys reproduce it within 2/255 per channel, so
-the palette grades new wallpapers on its own: `scripts/ricechrome FILE` takes any
-image or video and needs `ffmpeg`.
+The curve is still the look: `scripts/ricechrome FILE` grades any image or video
+with it, and needs `ffmpeg`. The greys are matched back to parts of the graded
+frame. `CHROME` is her lit left cheek, `TITANIUM` her right one in half-light.
