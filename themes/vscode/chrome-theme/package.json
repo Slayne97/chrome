@@ -1,0 +1,48 @@
+{
+  "name": "chrome-theme",
+  "displayName": "Chrome",
+  "description": "Generated from chrome.toml. Local only.",
+  "version": "2.0.0",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Chrome Heavy Neon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/chrome-heavy-neon-color-theme.json"
+      },
+      {
+        "label": "Chrome Heavy Mono",
+        "uiTheme": "vs-dark",
+        "path": "./themes/chrome-heavy-mono-color-theme.json"
+      },
+      {
+        "label": "Chrome Medium Neon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/chrome-medium-neon-color-theme.json"
+      },
+      {
+        "label": "Chrome Medium Mono",
+        "uiTheme": "vs-dark",
+        "path": "./themes/chrome-medium-mono-color-theme.json"
+      },
+      {
+        "label": "Chrome Light Neon",
+        "uiTheme": "vs",
+        "path": "./themes/chrome-light-neon-color-theme.json"
+      },
+      {
+        "label": "Chrome Light Mono",
+        "uiTheme": "vs",
+        "path": "./themes/chrome-light-mono-color-theme.json"
+      }
+    ]
+  }
+}

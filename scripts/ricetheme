@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""Build the Chrome themes for VS Code, Konsole and Plasma from chrome.toml, then the README images.
+
+Writes into themes/, which is reference only; installing is a manual copy (README, Install).
+"""
+import json, pathlib, subprocess, tomllib
+from types import SimpleNamespace
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+THEMES_DIR = ROOT / "themes"
+
+
+def _flat(d):
+    for k, v in d.items():
+        if "hex" in v: yield k, v["hex"]
+        elif "alpha" in v: yield k, v["alpha"]
+        else: yield from _flat(v)
+
+# Every colour by its chrome.toml name: p.VOID, p.NEON_DARK, p.A_TINT.
+p = SimpleNamespace(**dict(_flat(tomllib.loads((ROOT / "chrome.toml").read_text()))))
+
+# ══════════════════════════════════════════════════════════════════ CONFIG
+
+# Ink: the text side, chosen by the backdrop's mode. Light keeps INK and STEEL and
+# re-solves the rest for MIST: dim 5.5, muted 3.8, faint 2.4:1.
+INKS = {
+    "dark": dict(
+        text = p.PEARL, bright = p.CHROME, dim = p.SILVER, muted = p.SMOKE, faint = p.ASH,
+        on_dim = p.CHROME,                       # buttons and badges on accent_dim
+        on_accent = p.VOID, on_accent_faint = p.STEEL,  # Plasma selection text
+        error = p.ERROR, warn = p.WARN, ok = p.OK,
+        git_deleted = p.GIT_DELETED, git_modified = p.GIT_MODIFIED, git_added = p.GIT_ADDED,
+        ansi = [(p.ANSI_RED, p.ANSI_RED_HI), (p.ANSI_GREEN, p.ANSI_GREEN_HI),
+                (p.ANSI_YELLOW, p.ANSI_YELLOW_HI), (p.ANSI_BLUE, p.ANSI_BLUE_HI),
+                (p.ANSI_MAGENTA, p.ANSI_MAGENTA_HI), (p.ANSI_CYAN, p.ANSI_CYAN_HI)],
+    ),
+    "light": dict(
+        text = p.STEEL, bright = p.INK, dim = p.ASH_DARK, muted = p.SMOKE_DARK, faint = p.SILVER_DARK,
+        on_dim = p.CHROME,
+        on_accent = p.CHROME, on_accent_faint = p.PEARL,
+        error = p.ERROR_DARK, warn = p.WARN_DARK, ok = p.OK_DARK,
+        git_deleted = p.GIT_DELETED_DARK, git_modified = p.GIT_MODIFIED_DARK, git_added = p.GIT_ADDED_DARK,
+        ansi = [(p.ANSI_RED_DARK, p.ANSI_RED_HI_DARK), (p.ANSI_GREEN_DARK, p.ANSI_GREEN_HI_DARK),
+                (p.ANSI_YELLOW_DARK, p.ANSI_YELLOW_HI_DARK), (p.ANSI_BLUE_DARK, p.ANSI_BLUE_HI_DARK),
+                (p.ANSI_MAGENTA_DARK, p.ANSI_MAGENTA_HI_DARK), (p.ANSI_CYAN_DARK, p.ANSI_CYAN_HI_DARK)],
+    ),
+}
+
+# Backdrop: which rung of the grey ramp each surface sits on. Medium is Heavy
+# shifted one step up, so the editor bed is the colour Heavy uses for widgets.
+BACKDROPS = {
+    "Heavy": dict(
+        mode   = "dark",
+        frame  = p.VOID,   # activity bar, title bar, status bar
+        bed    = p.INK,    # editor, terminal, sidebar, panel, tabs
+        raise1 = p.SLATE,  # hovers, suggest widget, line highlight
+        raise2 = p.IRON,   # inputs, dropdowns, selected list rows
+        edge   = p.STEEL,  # borders
+        guide  = p.STEEL,  # indent guides, whitespace, rules, scrollbar
+        shadow = p.VOID,
+    ),
+    "Medium": dict(
+        mode = "dark", frame = p.INK, bed = p.SLATE, raise1 = p.IRON, raise2 = p.STEEL,
+        edge = p.ASH, guide = p.STEEL, shadow = p.INK,
+    ),
+    "Light": dict(
+        mode = "light", frame = p.FROST, bed = p.MIST, raise1 = p.FOG, raise2 = p.CLOUD,
+        edge = p.STORM, guide = p.CLOUD, shadow = p.VOID + p.A_SHADOW,
+    ),
+}
+
+# Accent: the three accent rungs plus the literals that shift with them, per mode.
+ACCENTS = {
+    "Neon": {
+        "dark": dict(
+            accent = p.NEON, accent_dim = p.NEON_DIM, accent_hi = p.NEON_BRIGHT,
+            string = p.ANSI_GREEN, escape = p.ANSI_GREEN_HI, number = p.ANSI_YELLOW,
+            type = p.SILVER, type_style = None,
+        ),
+        "light": dict(
+            accent = p.NEON_DARK, accent_dim = p.NEON_DIM_DARK, accent_hi = p.NEON_BRIGHT_DARK,
+            string = p.ANSI_GREEN_DARK, escape = p.ANSI_GREEN_HI_DARK, number = p.ANSI_YELLOW_DARK,
+            type = p.ASH_DARK, type_style = None,
+        ),
+    },
+    "Mono": {
+        # Literals and types separate by lightness and italics, not hue.
+        # Diagnostics stay coloured: an invisible error costs more than purity.
+        "dark": dict(
+            accent = p.PAPER, accent_dim = p.PAPER_DIM, accent_hi = p.PAPER_WHITE,
+            string = p.SILVER, escape = p.PEARL, number = p.SILVER,
+            type = p.SMOKE, type_style = "italic",
+        ),
+        # On paper the Mono accent is the dark end of the ramp.
+        "light": dict(
+            accent = p.INK, accent_dim = p.ASH_DARK, accent_hi = p.VOID,
+            string = p.ASH_DARK, escape = p.STEEL, number = p.ASH_DARK,
+            type = p.SMOKE_DARK, type_style = "italic",
+        ),
+    },
+}
+
+THEMES = [
+    ("Chrome Heavy Neon",  "Heavy",  "Neon"),
+    ("Chrome Heavy Mono",  "Heavy",  "Mono"),
+    ("Chrome Medium Neon", "Medium", "Neon"),
+    ("Chrome Medium Mono", "Medium", "Mono"),
+    ("Chrome Light Neon",  "Light",  "Neon"),
+    ("Chrome Light Mono",  "Light",  "Mono"),
+]
+
+# Konsole gets one scheme per backdrop; ANSI does not vary with the accent.
+# Stems are PascalCase with no spaces: a profile's ColorScheme= key is the stem.
+KONSOLE = [("ChromeHeavy", "Heavy"), ("ChromeMedium", "Medium"), ("ChromeLight", "Light")]
+
+# ══════════════════════════════════════════════════════════════════ BUILD
+
+pick = lambda backdrop, accent_name: ACCENTS[accent_name][BACKDROPS[backdrop]["mode"]]
+
+tok = lambda name, scopes, fg, style=None: {
+    "name": name, "scope": scopes,
+    "settings": {"foreground": fg, **({"fontStyle": style} if style else {})}}
+
+
+def build(bd, ac):
+    frame, bed = bd["frame"], bd["bed"]
+    raise1, raise2 = bd["raise1"], bd["raise2"]
+    edge, guide = bd["edge"], bd["guide"]
+    accent, accent_dim, accent_hi = ac["accent"], ac["accent_dim"], ac["accent_hi"]
+    ink = INKS[bd["mode"]]
+    text, bright, dim, muted, faint = (ink[k] for k in ("text", "bright", "dim", "muted", "faint"))
+    on_dim, ansi = ink["on_dim"], ink["ansi"]
+
+    colors = {
+        "foreground": text, "focusBorder": accent_dim, "widget.shadow": bd["shadow"],
+
+        "editor.background": bed, "editor.foreground": text,
+        "editor.lineHighlightBackground": raise1,
+        "editor.selectionBackground": accent_dim + p.A_SELECT,
+        "editor.selectionHighlightBackground": raise2 + p.A_HAZE,
+        "editor.wordHighlightBackground": raise2 + p.A_HAZE,
+        "editor.findMatchBackground": accent_dim + p.A_FIND,
+        "editor.findMatchHighlightBackground": accent_dim + p.A_TRACE,
+        "editorCursor.foreground": text,
+        "editorLineNumber.foreground": faint,
+        "editorLineNumber.activeForeground": dim,
+        "editorWhitespace.foreground": guide,
+        "editorIndentGuide.background1": guide,
+        "editorIndentGuide.activeBackground1": faint,
+        "editorBracketMatch.background": raise2, "editorBracketMatch.border": accent_dim,
+        "editor.foldBackground": raise1 + p.A_FOLD,
+        "editor.foldPlaceholderForeground": faint,
+        "editorGutter.foldingControlForeground": faint,
+
+        "editorWidget.background": raise1, "editorWidget.border": edge,
+        "editorHoverWidget.background": raise1, "editorHoverWidget.border": edge,
+        "editorSuggestWidget.background": raise1,
+        "editorSuggestWidget.selectedBackground": raise2,
+
+        "editorError.foreground": ink["error"], "editorWarning.foreground": ink["warn"],
+        "editorInfo.foreground": accent,
+
+        "editorGutter.background": bed,
+        "editorGutter.addedBackground": ink["git_added"],
+        "editorGutter.modifiedBackground": ink["git_modified"],
+        "editorGutter.deletedBackground": ink["git_deleted"],
+
+        # VS Code's default diff washes stack to 1.2:1 against comments.
+        "diffEditor.insertedLineBackground": ink["git_added"] + p.A_TINT,
+        "diffEditor.insertedTextBackground": ink["git_added"] + p.A_CHANGE,
+        "diffEditor.removedLineBackground": ink["git_deleted"] + p.A_TINT,
+        "diffEditor.removedTextBackground": ink["git_deleted"] + p.A_CHANGE,
+
+        "sideBar.background": bed, "sideBar.foreground": dim, "sideBar.border": edge,
+        "sideBarSectionHeader.background": bed, "sideBarTitle.foreground": text,
+
+        "activityBar.background": frame, "activityBar.foreground": text,
+        "activityBar.inactiveForeground": faint, "activityBar.border": frame,
+        "activityBarBadge.background": accent, "activityBarBadge.foreground": frame,
+
+        "titleBar.activeBackground": frame, "titleBar.activeForeground": text,
+        "titleBar.inactiveBackground": frame, "titleBar.inactiveForeground": faint,
+        "titleBar.border": frame,
+
+        "statusBar.background": frame, "statusBar.foreground": dim,
+        "statusBar.border": frame, "statusBar.noFolderBackground": frame,
+        "statusBar.debuggingBackground": accent_dim,
+        "statusBarItem.remoteBackground": raise2, "statusBarItem.remoteForeground": text,
+
+        "editorGroupHeader.tabsBackground": bed, "editorGroup.border": edge,
+        "tab.activeBackground": bed, "tab.activeForeground": bright,
+        "tab.inactiveBackground": bed, "tab.inactiveForeground": muted,
+        "tab.activeBorderTop": accent, "tab.border": bed,
+
+        "panel.background": bed, "panel.border": edge,
+        "panelTitle.activeForeground": text, "panelTitle.inactiveForeground": faint,
+
+        "input.background": raise2, "input.foreground": text,
+        "input.border": edge, "inputOption.activeBorder": accent_dim,
+        "dropdown.background": raise2, "dropdown.border": edge,
+        "menu.background": raise1, "menu.foreground": text,
+        "menu.selectionBackground": raise2,
+
+        "list.activeSelectionBackground": raise2,
+        "list.activeSelectionForeground": bright,
+        "list.hoverBackground": raise1, "list.inactiveSelectionBackground": raise1,
+        "list.highlightForeground": accent_hi,
+
+        "scrollbarSlider.background": guide + p.A_TRACK,
+        "scrollbarSlider.hoverBackground": faint + p.A_HAZE,
+        "scrollbarSlider.activeBackground": muted + p.A_HAZE,
+
+        "badge.background": accent_dim, "badge.foreground": on_dim,
+        "button.background": accent_dim, "button.foreground": on_dim,
+        "button.hoverBackground": accent, "progressBar.background": accent,
+
+        "gitDecoration.modifiedResourceForeground": ink["git_modified"],
+        "gitDecoration.addedResourceForeground": ink["git_added"],
+        "gitDecoration.deletedResourceForeground": ink["git_deleted"],
+        "gitDecoration.untrackedResourceForeground": muted,
+        "gitDecoration.ignoredResourceForeground": faint,
+        "gitDecoration.conflictingResourceForeground": ink["git_modified"],
+
+        "terminal.background": bed, "terminal.foreground": text,
+        "terminalCursor.foreground": text,
+        "terminal.ansiBlack": frame,   "terminal.ansiBrightBlack": guide,
+        "terminal.ansiRed": ansi[0][0], "terminal.ansiBrightRed": ansi[0][1],
+        "terminal.ansiGreen": ansi[1][0], "terminal.ansiBrightGreen": ansi[1][1],
+        "terminal.ansiYellow": ansi[2][0], "terminal.ansiBrightYellow": ansi[2][1],
+        "terminal.ansiBlue": ansi[3][0], "terminal.ansiBrightBlue": ansi[3][1],
+        "terminal.ansiMagenta": ansi[4][0], "terminal.ansiBrightMagenta": ansi[4][1],
+        "terminal.ansiCyan": ansi[5][0], "terminal.ansiBrightCyan": ansi[5][1],
+        "terminal.ansiWhite": text,   "terminal.ansiBrightWhite": bright,
+    }
+
+    tokens = [
+        tok("Comment", ["comment", "punctuation.definition.comment"], faint, "italic"),
+        tok("String", ["string", "string.quoted", "punctuation.definition.string"], ac["string"]),
+        tok("String escape", ["constant.character.escape"], ac["escape"]),
+        tok("Number / constant", ["constant.numeric", "constant.language", "constant.other"], ac["number"]),
+        tok("Keyword", ["keyword", "keyword.control", "storage", "storage.type", "storage.modifier"], accent, "bold"),
+        tok("Operator", ["keyword.operator"], muted),
+        tok("Punctuation", ["punctuation", "meta.brace"], muted),
+        tok("Function", ["entity.name.function", "support.function", "meta.function-call"], accent_hi, "bold"),
+        tok("Type / class", ["entity.name.type", "entity.name.class", "support.type", "support.class"], ac["type"], ac["type_style"]),
+        tok("Variable", ["variable", "meta.definition.variable.name"], text),
+        tok("Parameter", ["variable.parameter"], dim),
+        tok("Property", ["variable.other.property", "support.variable.property", "meta.object-literal.key"], text),
+        tok("Tag", ["entity.name.tag"], accent, "bold"),
+        tok("Attribute", ["entity.other.attribute-name"], dim),
+        tok("Invalid", ["invalid", "invalid.illegal"], ink["error"]),
+        # Markdown. Scopes verified against vscode's markdown-basics grammar:
+        # heading text is entity.name.section.markdown nested inside heading.N.markdown,
+        # so per-level rules must use the descendant form or a bare entity.name.section
+        # rule outscores them and flattens every level to one colour.
+        tok("MD text", ["meta.paragraph.markdown"], bright),
+        tok("MD h1", ["heading.1.markdown entity.name.section",
+                      "markup.heading.setext.1.markdown"], accent_hi, "bold"),
+        tok("MD h2", ["heading.2.markdown entity.name.section",
+                      "markup.heading.setext.2.markdown"], accent, "bold"),
+        tok("MD h3", ["heading.3.markdown entity.name.section"], accent, "bold"),
+        tok("MD h4-h6", ["heading.4.markdown entity.name.section",
+                         "heading.5.markdown entity.name.section",
+                         "heading.6.markdown entity.name.section"], accent_dim, "bold"),
+        tok("MD heading marks", ["punctuation.definition.heading.markdown"], faint),
+        tok("Heading (other langs)", ["markup.heading"], accent, "bold"),
+        tok("Markup bold", ["markup.bold", "punctuation.definition.bold"], bright, "bold"),
+        tok("Markup italic", ["markup.italic", "punctuation.definition.italic"], text, "italic"),
+        tok("Markup strikethrough", ["markup.strikethrough"], faint, "strikethrough"),
+        tok("MD inline code", ["markup.inline.raw.string.markdown"], ac["string"]),
+        tok("MD raw marks", ["punctuation.definition.raw.markdown"], faint),
+        tok("MD fenced code", ["markup.raw.block.markdown"], text),
+        tok("MD quote", ["markup.quote.markdown"], dim, "italic"),
+        tok("MD quote mark", ["punctuation.definition.quote.begin.markdown"], guide),
+        # Bullet only -- markup.list.* spans the whole item and would tint its text.
+        tok("MD list bullet", ["punctuation.definition.list.begin.markdown"], accent),
+        tok("MD separator", ["meta.separator.markdown"], guide),
+        tok("MD table", ["markup.table", "punctuation.definition.table"], muted),
+        tok("Link text", ["string.other.link.title", "string.other.link.description"], accent),
+        tok("Link", ["markup.underline.link", "string.other.link"], accent_dim, "underline"),
+        tok("Diff added", ["markup.inserted"], ink["ok"]),
+        tok("Diff removed", ["markup.deleted"], ink["error"]),
+        tok("Diff changed", ["markup.changed"], ink["warn"]),
+    ]
+    return {"name": None, "type": bd["mode"], "semanticHighlighting": True,
+            "colors": colors, "tokenColors": tokens}
+
+
+# ───────────────────────────────────────────────────────────────── VS Code
+ext = THEMES_DIR / "vscode/chrome-theme"
+(ext / "themes").mkdir(parents=True, exist_ok=True)
+for old in (ext / "themes").glob("*.json"):
+    old.unlink()
+
+contributes = []
+for label, backdrop, accent_name in THEMES:
+    theme = build(BACKDROPS[backdrop], pick(backdrop, accent_name))
+    theme["name"] = label
+    slug = label.lower().replace(" ", "-")
+    (ext / f"themes/{slug}-color-theme.json").write_text(json.dumps(theme, indent=2) + "\n")
+    contributes.append({"label": label, "uiTheme": "vs-dark" if theme["type"] == "dark" else "vs",
+                        "path": f"./themes/{slug}-color-theme.json"})
+
+(ext / "package.json").write_text(json.dumps({
+    "name": "chrome-theme", "displayName": "Chrome",
+    "description": "Generated from chrome.toml. Local only.",
+    "version": "2.0.0", "publisher": "local", "private": True,
+    "engines": {"vscode": "^1.70.0"}, "categories": ["Themes"],
+    "contributes": {"themes": contributes},
+}, indent=2) + "\n")
+
+# ───────────────────────────────────────────────────────────────── Konsole
+rgb = lambda hx: ",".join(str(int(hx.lstrip("#")[i:i+2], 16)) for i in (0, 2, 4))
+kdir = THEMES_DIR / "konsole"
+kdir.mkdir(parents=True, exist_ok=True)
+for name, backdrop in KONSOLE:
+    bd = BACKDROPS[backdrop]
+    ink = INKS[bd["mode"]]
+    out = [f"[Background]\nColor={rgb(bd['bed'])}\n",
+           f"[BackgroundIntense]\nColor={rgb(bd['raise1'])}\n",
+           f"[BackgroundFaint]\nColor={rgb(bd['frame'])}\n",
+           f"[Foreground]\nColor={rgb(ink['text'])}\n",
+           f"[ForegroundIntense]\nColor={rgb(ink['bright'])}\n",
+           f"[ForegroundFaint]\nColor={rgb(ink['muted'])}\n"]
+    # 0 black and 7 white come from the backdrop and ink, 1-6 from the ANSI set.
+    ansi = [(bd["frame"], bd["guide"]), *ink["ansi"], (ink["text"], ink["bright"])]
+    for i, (nrm, bri) in enumerate(ansi):
+        out += [f"[Color{i}]\nColor={rgb(nrm)}\n",
+                f"[Color{i}Intense]\nColor={rgb(bri)}\n",
+                f"[Color{i}Faint]\nColor={rgb(nrm)}\n"]
+    # Konsole rewrites this file on launch and re-adds the four wallpaper keys.
+    # Emitting them here keeps the generated file byte-stable against that.
+    out.append(f"[General]\nAnchor=0.5,0.5\nBlur=false\nColorRandomization=false\n"
+               f"Description=Chrome {backdrop}\nFillStyle=Tile\nOpacity=1\n"
+               f"Wallpaper=\nWallpaperFlipType=NoFlip\nWallpaperOpacity=1\n")
+    (kdir / f"{name}.colorscheme").write_text("\n".join(out))
+
+# ───────────────────────────────────────────────────────────── KDE / Plasma
+# Plasma runs the opposite way to an editor: window chrome sits one rung ABOVE
+# the text views it frames. So bed -> View, raise1 -> Window, raise2 -> Button,
+# and Medium shifts the whole desktop up a rung for free.
+def kde_scheme(label, bd, ac):
+    ink = INKS[bd["mode"]]
+    status = (f"ForegroundNegative={rgb(ink['error'])}\n"
+              f"ForegroundNeutral={rgb(ink['warn'])}\nForegroundPositive={rgb(ink['ok'])}\n")
+    fg = (f"ForegroundNormal={rgb(ink['text'])}\nForegroundInactive={rgb(ink['muted'])}\n"
+          f"ForegroundActive={rgb(ink['bright'])}\nForegroundLink={rgb(ac['accent'])}\n"
+          f"ForegroundVisited={rgb(ac['accent_dim'])}\n{status}"
+          f"DecorationFocus={rgb(ac['accent'])}\nDecorationHover={rgb(ac['accent_hi'])}")
+    # Selection text is VOID in every dark scheme, Medium included: both accents
+    # are bright enough that near-black is the only legible foreground on them.
+    on, off = rgb(ink["on_accent"]), rgb(ink["on_accent_faint"])
+    sel = (f"ForegroundNormal={on}\nForegroundInactive={off}\n"
+           f"ForegroundActive={on}\nForegroundLink={on}\n"
+           f"ForegroundVisited={off}\n{status}"
+           f"DecorationFocus={rgb(ac['accent_hi'])}\nDecorationHover={rgb(ac['accent_hi'])}")
+    sect = lambda n, bg, alt, f=fg: (
+        f"[Colors:{n}]\nBackgroundNormal={rgb(bg)}\nBackgroundAlternate={rgb(alt)}\n{f}\n")
+    return (f"[General]\nColorScheme={label}\nName={label}\nshadeSortColumn=true\n\n"
+        + sect("Window", bd["raise1"], bd["raise2"]) + "\n"
+        + sect("View", bd["bed"], bd["raise1"]) + "\n"
+        + sect("Button", bd["raise2"], bd["edge"]) + "\n"
+        + sect("Selection", ac["accent"], ac["accent_dim"], sel) + "\n"
+        + sect("Tooltip", bd["raise2"], bd["raise1"]) + "\n"
+        + sect("Complementary", bd["frame"], bd["raise1"]) + "\n"
+        + f"[WM]\nactiveBackground={rgb(bd['raise1'])}\nactiveForeground={rgb(ink['bright'])}\n"
+          f"activeBlend={rgb(ac['accent'])}\ninactiveBackground={rgb(bd['bed'])}\n"
+          f"inactiveForeground={rgb(ink['muted'])}\ninactiveBlend={rgb(bd['edge'])}\n\n"
+        + f"[ColorEffects:Disabled]\nColor={rgb(ink['faint'])}\nColorAmount=0\nColorEffect=0\n"
+          "ContrastAmount=0.5\nContrastEffect=1\nIntensityAmount=0\nIntensityEffect=0\n\n"
+        + f"[ColorEffects:Inactive]\nChangeSelectionColor=true\nColor={rgb(ac['accent_dim'])}\n"
+          "ColorAmount=0.025\nColorEffect=2\nContrastAmount=0.1\nContrastEffect=2\nEnable=false\n"
+          "IntensityAmount=0\nIntensityEffect=0\n")
+
+cdir = THEMES_DIR / "plasma"
+cdir.mkdir(parents=True, exist_ok=True)
+for label, backdrop, accent_name in THEMES:
+    (cdir / f"{label}.colors").write_text(
+        kde_scheme(label, BACKDROPS[backdrop], pick(backdrop, accent_name)))
+
+# ───────────────────────────────────────────────────────────────── report
+print(f"vscode   {ext}")
+for label, backdrop, accent_name in THEMES:
+    bd, ac = BACKDROPS[backdrop], pick(backdrop, accent_name)
+    print(f"           {label:<19} bed {bd['bed']}  accent {ac['accent']}")
+print(f"konsole  {kdir}")
+for name, backdrop in KONSOLE:
+    print(f"           {name+'.colorscheme':<24} bg {rgb(BACKDROPS[backdrop]['bed'])}")
+print(f"plasma   {cdir}")
+for label, backdrop, accent_name in THEMES:
+    print(f"           {label+'.colors':<26} view {BACKDROPS[backdrop]['bed']}"
+          f"  select {pick(backdrop, accent_name)['accent']}")
+print("\nthemes/ is reference only -- nothing above is live yet.")
+print("Install by copying; see Install in README.md.\n", flush=True)
+subprocess.run([ROOT / "scripts/swatches"], check=True)

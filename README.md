@@ -19,8 +19,8 @@ Palette
 
 ![Palette light](img/palette-light.svg)
 
-Every value is typed once, in [`chrome.toml`](chrome.toml). The images are drawn
-from it by `scripts/swatches`, never by hand.
+Every value is typed once, in [`chrome.toml`](chrome.toml). `scripts/ricetheme`
+builds every theme and image from it; nothing generated is edited by hand.
 
 Themes
 ------
@@ -39,8 +39,8 @@ Every theme is one backdrop crossed with one accent.
 - **Neon:** cyberpunk green, the one colour that glows. It marks syntax and anything you can act on.
 - **Mono:** the accent goes achromatic. Literals and types separate by lightness and italics instead of hue.
 
-Each theme exists for VS Code, Konsole and KDE Plasma. Konsole has three schemes,
-not six: terminal colours do not change with the accent.
+Each theme exists for VS Code, Konsole and KDE Plasma, under [`themes/`](themes).
+Konsole has three schemes, not six: terminal colours do not change with the accent.
 
 Rules
 -----
@@ -52,6 +52,21 @@ The feel that stays, however the values get tuned:
 3. **Colour is an event.** Hue marks something to read or act on (syntax, a button, an error), never a surface.
 4. **Nothing glows except Neon,** and Neon is rationed.
 5. **Errors stay visible.** Diagnostics keep their colour even in Mono: an invisible error costs more than purity.
+
+Install
+-------
+
+Copy, don't link. Konsole and Plasma rewrite these files by renaming a temp file
+over them, which silently turns a symlink into a regular file.
+
+    cp -r themes/vscode/chrome-theme       ~/.vscode/extensions/
+    cp themes/konsole/Chrome*.colorscheme  ~/.local/share/konsole/
+    cp themes/plasma/Chrome*.colors        ~/.local/share/color-schemes/
+
+Then pick a theme in VS Code's theme picker, a Konsole profile, or System Settings →
+Colors. On WSL, VS Code keeps extensions in `~/.vscode-server/extensions` instead.
+
+To change a colour, edit `chrome.toml`, run `scripts/ricetheme`, and copy again.
 
 Origin
 ------
