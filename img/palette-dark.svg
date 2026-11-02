@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="722" viewBox="0 0 900 722">
+<rect width="900" height="722" rx="12" fill="#0A0D13"/>
+<text x="32.0" y="44.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">GREYS</text>
+<rect x="32.0" y="58" width="73.6" height="56" fill="#05080D"/>
+<rect x="32.5" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="32.0" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">VOID</text>
+<text x="32.0" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#05080D</text>
+<text x="32.0" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 2</text>
+<rect x="115.6" y="58" width="73.6" height="56" fill="#0A0D13"/>
+<rect x="116.1" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="115.6" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">INK</text>
+<text x="115.6" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#0A0D13</text>
+<text x="115.6" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 4</text>
+<rect x="199.2" y="58" width="73.6" height="56" fill="#101419"/>
+<rect x="199.7" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="199.2" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SLATE</text>
+<text x="199.2" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#101419</text>
+<text x="199.2" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 6</text>
+<rect x="282.8" y="58" width="73.6" height="56" fill="#191E23"/>
+<rect x="283.3" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="282.8" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">IRON</text>
+<text x="282.8" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#191E23</text>
+<text x="282.8" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 11</text>
+<rect x="366.4" y="58" width="73.6" height="56" fill="#2B3035"/>
+<rect x="366.9" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="366.4" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">STEEL</text>
+<text x="366.4" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#2B3035</text>
+<text x="366.4" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 20</text>
+<rect x="450.0" y="58" width="73.6" height="56" fill="#4F5459"/>
+<rect x="450.5" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="450.0" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ASH</text>
+<text x="450.0" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#4F5459</text>
+<text x="450.0" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 35</text>
+<rect x="533.6" y="58" width="73.6" height="56" fill="#787D83"/>
+<rect x="534.1" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="533.6" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SMOKE</text>
+<text x="533.6" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#787D83</text>
+<text x="533.6" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 52</text>
+<rect x="617.2" y="58" width="73.6" height="56" fill="#9FA2A8"/>
+<rect x="617.7" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="617.2" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">SILVER</text>
+<text x="617.2" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#9FA2A8</text>
+<text x="617.2" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 67</text>
+<rect x="700.8" y="58" width="73.6" height="56" fill="#C7CACF"/>
+<rect x="701.3" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="700.8" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">PEARL</text>
+<text x="700.8" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#C7CACF</text>
+<text x="700.8" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 81</text>
+<rect x="784.4" y="58" width="73.6" height="56" fill="#EFF1F5"/>
+<rect x="784.9" y="58.5" width="72.6" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="784.4" y="134.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">CHROME</text>
+<text x="784.4" y="152.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#EFF1F5</text>
+<text x="784.4" y="170.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 95</text>
+<text x="32.0" y="212.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">ACCENTS  ·  NEON AND MONO</text>
+<rect x="32.0" y="226" width="129.3" height="56" fill="#1FAE66"/>
+<rect x="32.5" y="226.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="32.0" y="302.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">NEON_DIM</text>
+<text x="32.0" y="320.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#1FAE66</text>
+<text x="32.0" y="338.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 63</text>
+<rect x="171.3" y="226" width="129.3" height="56" fill="#35F293"/>
+<rect x="171.8" y="226.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="171.3" y="302.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">NEON</text>
+<text x="171.3" y="320.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#35F293</text>
+<text x="171.3" y="338.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 85</text>
+<rect x="310.7" y="226" width="129.3" height="56" fill="#5BFFAD"/>
+<rect x="311.2" y="226.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="310.7" y="302.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">NEON_BRIGHT</text>
+<text x="310.7" y="320.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#5BFFAD</text>
+<text x="310.7" y="338.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 90</text>
+<rect x="450.0" y="226" width="129.3" height="56" fill="#AAADB0"/>
+<rect x="450.5" y="226.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="450.0" y="302.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">PAPER_DIM</text>
+<text x="450.0" y="320.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#AAADB0</text>
+<text x="450.0" y="338.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 71</text>
+<rect x="589.3" y="226" width="129.3" height="56" fill="#EDF1F4"/>
+<rect x="589.8" y="226.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="589.3" y="302.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">PAPER</text>
+<text x="589.3" y="320.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#EDF1F4</text>
+<text x="589.3" y="338.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 95</text>
+<rect x="728.7" y="226" width="129.3" height="56" fill="#F8FBFF"/>
+<rect x="729.2" y="226.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="728.7" y="302.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">PAPER_WHITE</text>
+<text x="728.7" y="320.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#F8FBFF</text>
+<text x="728.7" y="338.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 99</text>
+<text x="32.0" y="380.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">TERMINAL</text>
+<rect x="32.0" y="394" width="129.3" height="40" fill="#B5777D"/>
+<rect x="32.0" y="434" width="129.3" height="40" fill="#DB99A0"/>
+<rect x="32.5" y="394.5" width="128.3" height="79" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="32.0" y="494.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">red</text>
+<text x="32.0" y="512.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#B5777D  normal</text>
+<text x="32.0" y="530.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#DB99A0  bright</text>
+<rect x="171.3" y="394" width="129.3" height="40" fill="#7CB577"/>
+<rect x="171.3" y="434" width="129.3" height="40" fill="#9EDB99"/>
+<rect x="171.8" y="394.5" width="128.3" height="79" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="171.3" y="494.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">green</text>
+<text x="171.3" y="512.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#7CB577  normal</text>
+<text x="171.3" y="530.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#9EDB99  bright</text>
+<rect x="310.7" y="394" width="129.3" height="40" fill="#B5A577"/>
+<rect x="310.7" y="434" width="129.3" height="40" fill="#DBCA99"/>
+<rect x="311.2" y="394.5" width="128.3" height="79" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="310.7" y="494.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">yellow</text>
+<text x="310.7" y="512.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#B5A577  normal</text>
+<text x="310.7" y="530.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#DBCA99  bright</text>
+<rect x="450.0" y="394" width="129.3" height="40" fill="#7796B5"/>
+<rect x="450.0" y="434" width="129.3" height="40" fill="#99BADB"/>
+<rect x="450.5" y="394.5" width="128.3" height="79" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="450.0" y="494.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">blue</text>
+<text x="450.0" y="512.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#7796B5  normal</text>
+<text x="450.0" y="530.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#99BADB  bright</text>
+<rect x="589.3" y="394" width="129.3" height="40" fill="#AA77B5"/>
+<rect x="589.3" y="434" width="129.3" height="40" fill="#D099DB"/>
+<rect x="589.8" y="394.5" width="128.3" height="79" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="589.3" y="494.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">magenta</text>
+<text x="589.3" y="512.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#AA77B5  normal</text>
+<text x="589.3" y="530.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#D099DB  bright</text>
+<rect x="728.7" y="394" width="129.3" height="40" fill="#77AFB5"/>
+<rect x="728.7" y="434" width="129.3" height="40" fill="#99D5DB"/>
+<rect x="729.2" y="394.5" width="128.3" height="79" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="728.7" y="494.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">cyan</text>
+<text x="728.7" y="512.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#77AFB5  normal</text>
+<text x="728.7" y="530.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#99D5DB  bright</text>
+<text x="32.0" y="572.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">DIAGNOSTICS AND GIT</text>
+<rect x="32.0" y="586" width="129.3" height="56" fill="#CC5B67"/>
+<rect x="32.5" y="586.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="32.0" y="662.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">ERROR</text>
+<text x="32.0" y="680.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#CC5B67</text>
+<text x="32.0" y="698.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 53</text>
+<rect x="171.3" y="586" width="129.3" height="56" fill="#CCAF5B"/>
+<rect x="171.8" y="586.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="171.3" y="662.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">WARN</text>
+<text x="171.3" y="680.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#CCAF5B</text>
+<text x="171.3" y="698.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 72</text>
+<rect x="310.7" y="586" width="129.3" height="56" fill="#65CC5B"/>
+<rect x="311.2" y="586.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="310.7" y="662.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">OK</text>
+<text x="310.7" y="680.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#65CC5B</text>
+<text x="310.7" y="698.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 74</text>
+<rect x="450.0" y="586" width="129.3" height="56" fill="#99646A"/>
+<rect x="450.5" y="586.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="450.0" y="662.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">GIT_DELETED</text>
+<text x="450.0" y="680.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#99646A</text>
+<text x="450.0" y="698.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 48</text>
+<rect x="589.3" y="586" width="129.3" height="56" fill="#998B64"/>
+<rect x="589.8" y="586.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="589.3" y="662.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">GIT_MODIFIED</text>
+<text x="589.3" y="680.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#998B64</text>
+<text x="589.3" y="698.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 58</text>
+<rect x="728.7" y="586" width="129.3" height="56" fill="#699964"/>
+<rect x="729.2" y="586.5" width="128.3" height="55" fill="none" stroke="#2B3035" stroke-width="1"/>
+<text x="728.7" y="662.0" fill="#EFF1F5" font-size="13" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">GIT_ADDED</text>
+<text x="728.7" y="680.0" fill="#9FA2A8" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">#699964</text>
+<text x="728.7" y="698.0" fill="#787D83" font-size="12" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">L* 59</text>
+</svg>

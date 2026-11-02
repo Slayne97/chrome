@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Draw the README images from chrome.toml: banner.svg, palette-dark.svg, palette-light.svg.
+
+Re-run after changing any colour; the images are never edited by hand.
+"""
+import html, pathlib, tomllib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+T = tomllib.loads((ROOT / "chrome.toml").read_text())
+OUT = ROOT / "img"
+
+C = {}  # every colour by name, flattened out of the toml sections
+def _walk(d):
+    for k, v in d.items():
+        if isinstance(v, dict) and "hex" in v: C[k] = v["hex"]
+        elif isinstance(v, dict) and "alpha" not in v: _walk(v)
+_walk(T)
+
+FONT = "'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+W, PAD = 900, 32
+INNER = W - 2 * PAD
+
+
+def lstar(hx):
+    lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (lin(int(hx[i:i + 2], 16) / 255) for i in (1, 3, 5))
+    y = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    return 116 * y ** (1 / 3) - 16 if y > 216 / 24389 else y * 24389 / 27
+
+
+def text(x, y, s, fill, size, extra=""):
+    return (f'<text x="{x:.1f}" y="{y:.1f}" fill="{fill}" font-size="{size}" '
+            f'font-family="{FONT}"{extra}>{html.escape(s)}</text>')
+
+
+def sheet(rows, ink):
+    """rows: (label, columns, items); an item is (name, hex) or (name, normal, bright)."""
+    out, y = [], PAD
+    for label, cols, items in rows:
+        out.append(text(PAD, y + 12, label.upper(), ink["label"], 12, ' letter-spacing="2"'))
+        y += 26
+        col = INNER / cols
+        chip_w = col - 10
+        split = any(len(it) == 3 for it in items)
+        chip_h = 80 if split else 56
+        for i, it in enumerate(items):
+            x = PAD + i * col
+            if split:
+                name, lo, hi = it
+                out.append(f'<rect x="{x:.1f}" y="{y}" width="{chip_w:.1f}" height="{chip_h // 2}" fill="{lo}"/>')
+                out.append(f'<rect x="{x:.1f}" y="{y + chip_h // 2}" width="{chip_w:.1f}" height="{chip_h // 2}" fill="{hi}"/>')
+                lines = [(name, ink["name"], 13), (f"{lo}  normal", ink["hex"], 12), (f"{hi}  bright", ink["hex"], 12)]
+            else:
+                name, hx = it
+                out.append(f'<rect x="{x:.1f}" y="{y}" width="{chip_w:.1f}" height="{chip_h}" fill="{hx}"/>')
+                lines = [(name, ink["name"], 13), (hx, ink["hex"], 12), (f"L* {lstar(hx):.0f}", ink["meta"], 12)]
+            out.append(f'<rect x="{x + .5:.1f}" y="{y + .5}" width="{chip_w - 1:.1f}" height="{chip_h - 1}" '
+                       f'fill="none" stroke="{ink["edge"]}" stroke-width="1"/>')
+            for j, (s, fill, size) in enumerate(lines):
+                size = min(size, int((col - 12) / (len(s) * 0.62)))  # long names shrink, not collide
+                out.append(text(x, y + chip_h + 20 + j * 18, s, fill, size))
+        y += chip_h + 20 + 2 * 18 + 30
+    h = y - 30 + PAD - 8
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}">\n'
+            f'<rect width="{W}" height="{h}" rx="12" fill="{ink["bed"]}"/>\n' + "\n".join(out) + "\n</svg>\n")
+
+
+pick = lambda *names: [(n, C[n]) for n in names]
+ansi = lambda sfx: [(h.lower(), C[f"ANSI_{h}{sfx}"], C[f"ANSI_{h}_HI{sfx}"])
+                    for h in ("RED", "GREEN", "YELLOW", "BLUE", "MAGENTA", "CYAN")]
+
+dark = sheet([
+    ("greys", 10, pick(*T["ramp"])),
+    ("accents  ·  neon and mono", 6, pick(*T["accent"]["neon"], *T["accent"]["mono"])),
+    ("terminal", 6, ansi("")),
+    ("diagnostics and git", 6, pick(*T["diagnostic"], *T["git"])),
+], dict(bed=C["INK"], edge=C["STEEL"], label=C["SMOKE"], name=C["CHROME"], hex=C["SILVER"], meta=C["SMOKE"]))
+
+light = sheet([
+    ("ash surfaces", 6, pick(*T["light"]["ash"])),
+    ("text greys and neon, darkened for mist", 6, pick(*T["light"]["ramp"], *T["light"]["accent"]["neon"])),
+    ("terminal", 6, ansi("_DARK")),
+    ("diagnostics and git", 6, pick(*T["light"]["diagnostic"], *T["light"]["git"])),
+], dict(bed=C["MIST"], edge=C["STORM"], label=C["SMOKE_DARK"], name=C["INK"], hex=C["ASH_DARK"], meta=C["SMOKE_DARK"]))
+
+# The ramp along the bottom, one short Neon line: grey everywhere, one thing glows.
+BH, STRIP = 220, 24
+band = W / len(T["ramp"])
+banner = "\n".join([
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{BH}" viewBox="0 0 {W} {BH}">',
+    f'<clipPath id="r"><rect width="{W}" height="{BH}" rx="12"/></clipPath>',
+    f'<g clip-path="url(#r)">',
+    f'<rect width="{W}" height="{BH}" fill="{C["INK"]}"/>',
+    *(f'<rect x="{i * band:.1f}" y="{BH - STRIP}" width="{band + .5:.1f}" height="{STRIP}" fill="{hx}"/>'
+      for i, hx in enumerate(C[n] for n in T["ramp"])),
+    "</g>",
+    text(48, 100, "chrome", C["CHROME"], 64, ' letter-spacing="2"'),
+    text(52, 138, "near-black  ·  achromatic  ·  colour is an event", C["SMOKE"], 17),
+    f'<rect x="52" y="158" width="56" height="4" fill="{C["NEON"]}"/>',
+    "</svg>", ""])
+
+OUT.mkdir(exist_ok=True)
+for name, svg in (("banner", banner), ("palette-dark", dark), ("palette-light", light)):
+    (OUT / f"{name}.svg").write_text(svg)
+    print(f"  img/{name}.svg")
