@@ -1,8 +1,9 @@
 <p align="center"><img src="img/banner.svg" alt="chrome"></p>
 
-Chrome is a near-black, achromatic colour palette for editors, terminals and
-prompts. It began as a monochrome grade on a video wallpaper and is now its own
-thing.
+Chrome is cyberpunk imagined in monochrome: a near-black colour palette for
+editors, terminals and prompts. The name holds both halves, the chrome of
+cybernetic implants and the chrome in monochrome. It began as a grade on a video
+wallpaper and is now its own thing.
 
 The main focus is quiet. Structure is drawn with lightness alone, so nothing a
 window is built from carries any hue. What colour there is gets spent on meaning:
@@ -19,6 +20,9 @@ Palette
 
 ![Palette light](img/palette-light.svg)
 
+The dark greys run from `INK` to `CHROME`: raw material, then ash and smoke, then
+polished metal. The light ones are the city sky by day.
+
 Every value is typed once, in [`chrome.toml`](chrome.toml). `scripts/ricetheme`
 builds every theme and image from it; nothing generated is edited by hand.
 
@@ -34,10 +38,10 @@ Every theme is one backdrop crossed with one accent.
 | **Light**  | `Chrome Light Neon`  | `Chrome Light Mono`  |
 
 - **Heavy:** the editor sits on `INK`, the second-darkest grey.
-- **Medium:** Heavy shifted one grey up, so the editor sits on `SLATE`.
-- **Light:** the same steps on the ash greys. The editor sits on `MIST`, held at L\* 84 because a whiter bed glared.
+- **Medium:** Heavy shifted one grey up, so the editor sits on `GRAPHITE`.
+- **Light:** the same steps on the daylight greys. The editor sits on `SMOG`, held at L\* 84 because a whiter bed glared.
 - **Neon:** cyberpunk green, the one colour that glows. It marks syntax and anything you can act on.
-- **Mono:** the accent goes achromatic. Literals and types separate by lightness and italics instead of hue.
+- **Mono:** no hue at all; the accent glints where Neon glows. Literals and types separate by lightness and italics.
 
 Each theme exists for VS Code, Konsole and KDE Plasma, under [`themes/`](themes).
 Konsole has three schemes, not six: terminal colours do not change with the accent.

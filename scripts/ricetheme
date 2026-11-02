@@ -16,16 +16,16 @@ def _flat(d):
         elif "alpha" in v: yield k, v["alpha"]
         else: yield from _flat(v)
 
-# Every colour by its chrome.toml name: p.VOID, p.NEON_DARK, p.A_TINT.
+# Every colour by its chrome.toml name: p.VOID, p.NEON_DAY, p.A_TINT.
 p = SimpleNamespace(**dict(_flat(tomllib.loads((ROOT / "chrome.toml").read_text()))))
 
 # ══════════════════════════════════════════════════════════════════ CONFIG
 
 # Ink: the text side, chosen by the backdrop's mode. Light keeps INK and STEEL and
-# re-solves the rest for MIST: dim 5.5, muted 3.8, faint 2.4:1.
+# re-solves the rest for SMOG: dim 5.5, muted 3.8, faint 2.4:1.
 INKS = {
     "dark": dict(
-        text = p.PEARL, bright = p.CHROME, dim = p.SILVER, muted = p.SMOKE, faint = p.ASH,
+        text = p.PLATINUM, bright = p.CHROME, dim = p.TITANIUM, muted = p.SMOKE, faint = p.ASH,
         on_dim = p.CHROME,                       # buttons and badges on accent_dim
         on_accent = p.VOID, on_accent_faint = p.STEEL,  # Plasma selection text
         error = p.ERROR, warn = p.WARN, ok = p.OK,
@@ -35,14 +35,14 @@ INKS = {
                 (p.ANSI_MAGENTA, p.ANSI_MAGENTA_HI), (p.ANSI_CYAN, p.ANSI_CYAN_HI)],
     ),
     "light": dict(
-        text = p.STEEL, bright = p.INK, dim = p.ASH_DARK, muted = p.SMOKE_DARK, faint = p.SILVER_DARK,
+        text = p.STEEL, bright = p.INK, dim = p.ASH_DAY, muted = p.SMOKE_DAY, faint = p.TITANIUM_DAY,
         on_dim = p.CHROME,
-        on_accent = p.CHROME, on_accent_faint = p.PEARL,
-        error = p.ERROR_DARK, warn = p.WARN_DARK, ok = p.OK_DARK,
-        git_deleted = p.GIT_DELETED_DARK, git_modified = p.GIT_MODIFIED_DARK, git_added = p.GIT_ADDED_DARK,
-        ansi = [(p.ANSI_RED_DARK, p.ANSI_RED_HI_DARK), (p.ANSI_GREEN_DARK, p.ANSI_GREEN_HI_DARK),
-                (p.ANSI_YELLOW_DARK, p.ANSI_YELLOW_HI_DARK), (p.ANSI_BLUE_DARK, p.ANSI_BLUE_HI_DARK),
-                (p.ANSI_MAGENTA_DARK, p.ANSI_MAGENTA_HI_DARK), (p.ANSI_CYAN_DARK, p.ANSI_CYAN_HI_DARK)],
+        on_accent = p.CHROME, on_accent_faint = p.PLATINUM,
+        error = p.ERROR_DAY, warn = p.WARN_DAY, ok = p.OK_DAY,
+        git_deleted = p.GIT_DELETED_DAY, git_modified = p.GIT_MODIFIED_DAY, git_added = p.GIT_ADDED_DAY,
+        ansi = [(p.ANSI_RED_DAY, p.ANSI_RED_HI_DAY), (p.ANSI_GREEN_DAY, p.ANSI_GREEN_HI_DAY),
+                (p.ANSI_YELLOW_DAY, p.ANSI_YELLOW_HI_DAY), (p.ANSI_BLUE_DAY, p.ANSI_BLUE_HI_DAY),
+                (p.ANSI_MAGENTA_DAY, p.ANSI_MAGENTA_HI_DAY), (p.ANSI_CYAN_DAY, p.ANSI_CYAN_HI_DAY)],
     ),
 }
 
@@ -53,19 +53,19 @@ BACKDROPS = {
         mode   = "dark",
         frame  = p.VOID,   # activity bar, title bar, status bar
         bed    = p.INK,    # editor, terminal, sidebar, panel, tabs
-        raise1 = p.SLATE,  # hovers, suggest widget, line highlight
+        raise1 = p.GRAPHITE,  # hovers, suggest widget, line highlight
         raise2 = p.IRON,   # inputs, dropdowns, selected list rows
         edge   = p.STEEL,  # borders
         guide  = p.STEEL,  # indent guides, whitespace, rules, scrollbar
         shadow = p.VOID,
     ),
     "Medium": dict(
-        mode = "dark", frame = p.INK, bed = p.SLATE, raise1 = p.IRON, raise2 = p.STEEL,
+        mode = "dark", frame = p.INK, bed = p.GRAPHITE, raise1 = p.IRON, raise2 = p.STEEL,
         edge = p.ASH, guide = p.STEEL, shadow = p.INK,
     ),
     "Light": dict(
-        mode = "light", frame = p.FROST, bed = p.MIST, raise1 = p.FOG, raise2 = p.CLOUD,
-        edge = p.STORM, guide = p.CLOUD, shadow = p.VOID + p.A_SHADOW,
+        mode = "light", frame = p.HAZE, bed = p.SMOG, raise1 = p.STEAM, raise2 = p.OVERCAST,
+        edge = p.STORM, guide = p.OVERCAST, shadow = p.VOID + p.A_SHADOW,
     ),
 }
 
@@ -75,27 +75,27 @@ ACCENTS = {
         "dark": dict(
             accent = p.NEON, accent_dim = p.NEON_DIM, accent_hi = p.NEON_BRIGHT,
             string = p.ANSI_GREEN, escape = p.ANSI_GREEN_HI, number = p.ANSI_YELLOW,
-            type = p.SILVER, type_style = None,
+            type = p.TITANIUM, type_style = None,
         ),
         "light": dict(
-            accent = p.NEON_DARK, accent_dim = p.NEON_DIM_DARK, accent_hi = p.NEON_BRIGHT_DARK,
-            string = p.ANSI_GREEN_DARK, escape = p.ANSI_GREEN_HI_DARK, number = p.ANSI_YELLOW_DARK,
-            type = p.ASH_DARK, type_style = None,
+            accent = p.NEON_DAY, accent_dim = p.NEON_DIM_DAY, accent_hi = p.NEON_BRIGHT_DAY,
+            string = p.ANSI_GREEN_DAY, escape = p.ANSI_GREEN_HI_DAY, number = p.ANSI_YELLOW_DAY,
+            type = p.ASH_DAY, type_style = None,
         ),
     },
     "Mono": {
         # Literals and types separate by lightness and italics, not hue.
         # Diagnostics stay coloured: an invisible error costs more than purity.
         "dark": dict(
-            accent = p.PAPER, accent_dim = p.PAPER_DIM, accent_hi = p.PAPER_WHITE,
-            string = p.SILVER, escape = p.PEARL, number = p.SILVER,
+            accent = p.GLINT, accent_dim = p.GLINT_DIM, accent_hi = p.GLINT_BRIGHT,
+            string = p.TITANIUM, escape = p.PLATINUM, number = p.TITANIUM,
             type = p.SMOKE, type_style = "italic",
         ),
-        # On paper the Mono accent is the dark end of the ramp.
+        # In daylight the Mono accent is the dark end of the ramp.
         "light": dict(
-            accent = p.INK, accent_dim = p.ASH_DARK, accent_hi = p.VOID,
-            string = p.ASH_DARK, escape = p.STEEL, number = p.ASH_DARK,
-            type = p.SMOKE_DARK, type_style = "italic",
+            accent = p.INK, accent_dim = p.ASH_DAY, accent_hi = p.VOID,
+            string = p.ASH_DAY, escape = p.STEEL, number = p.ASH_DAY,
+            type = p.SMOKE_DAY, type_style = "italic",
         ),
     },
 }

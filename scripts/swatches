@@ -74,14 +74,14 @@ dark = sheet([
     ("accents  ·  neon and mono", 6, pick(*T["accent"]["neon"], *T["accent"]["mono"])),
     ("terminal", 6, ansi("")),
     ("diagnostics and git", 6, pick(*T["diagnostic"], *T["git"])),
-], dict(bed=C["INK"], edge=C["STEEL"], label=C["SMOKE"], name=C["CHROME"], hex=C["SILVER"], meta=C["SMOKE"]))
+], dict(bed=C["INK"], edge=C["STEEL"], label=C["SMOKE"], name=C["CHROME"], hex=C["TITANIUM"], meta=C["SMOKE"]))
 
 light = sheet([
-    ("ash surfaces", 6, pick(*T["light"]["ash"])),
-    ("text greys and neon, darkened for mist", 6, pick(*T["light"]["ramp"], *T["light"]["accent"]["neon"])),
-    ("terminal", 6, ansi("_DARK")),
+    ("daylight surfaces", 6, pick(*T["light"]["sky"])),
+    ("text greys and neon, darkened for daylight", 6, pick(*T["light"]["ramp"], *T["light"]["accent"]["neon"])),
+    ("terminal", 6, ansi("_DAY")),
     ("diagnostics and git", 6, pick(*T["light"]["diagnostic"], *T["light"]["git"])),
-], dict(bed=C["MIST"], edge=C["STORM"], label=C["SMOKE_DARK"], name=C["INK"], hex=C["ASH_DARK"], meta=C["SMOKE_DARK"]))
+], dict(bed=C["SMOG"], edge=C["STORM"], label=C["SMOKE_DAY"], name=C["INK"], hex=C["ASH_DAY"], meta=C["SMOKE_DAY"]))
 
 # The ramp along the bottom, one short Neon line: grey everywhere, one thing glows.
 BH, STRIP = 220, 24
@@ -95,7 +95,7 @@ banner = "\n".join([
       for i, hx in enumerate(C[n] for n in T["ramp"])),
     "</g>",
     text(48, 100, "chrome", C["CHROME"], 64, ' letter-spacing="2"'),
-    text(52, 138, "near-black  ·  achromatic  ·  colour is an event", C["SMOKE"], 17),
+    text(52, 138, "cyberpunk, in monochrome", C["SMOKE"], 17),
     f'<rect x="52" y="158" width="56" height="4" fill="{C["NEON"]}"/>',
     "</svg>", ""])
 

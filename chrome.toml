@@ -4,16 +4,16 @@
 
 # ─────────────────────────────────────────────────────────────── dark
 
-[ramp]  # darkest to lightest; uneven on purpose, fine in the shadows, coarse in the text
+[ramp]  # ink to chrome: raw, burnt, polished; uneven on purpose, fine in the shadows
 VOID   = { hex = "#05080D", role = "deepest; window chrome behind everything" }
 INK    = { hex = "#0A0D13", role = "Heavy editor bed" }
-SLATE  = { hex = "#101419", role = "Medium editor bed; Heavy widgets" }
+GRAPHITE  = { hex = "#101419", role = "Medium editor bed; Heavy widgets" }
 IRON   = { hex = "#191E23", role = "Medium widgets; Heavy inputs and selected rows" }
 STEEL  = { hex = "#2B3035", role = "Medium inputs; indent guides, scrollbar, rules" }
 ASH    = { hex = "#4F5459", role = "comments, line numbers, fold marks; Medium borders" }
 SMOKE  = { hex = "#787D83", role = "operators, punctuation, inactive tabs, untracked files" }
-SILVER = { hex = "#9FA2A8", role = "parameters, dimmed prose" }
-PEARL  = { hex = "#C7CACF", role = "body text, cursor" }
+TITANIUM = { hex = "#9FA2A8", role = "parameters, dimmed prose" }
+PLATINUM  = { hex = "#C7CACF", role = "body text, cursor" }
 CHROME = { hex = "#EFF1F5", role = "brightest; active tab, bold, h1" }
 
 [accent.neon]  # the only thing that glows; rationed
@@ -21,10 +21,10 @@ NEON_DIM    = { hex = "#1FAE66", role = "selection wash, buttons, links" }
 NEON        = { hex = "#35F293", role = "keywords, tags, list bullets, active tab border" }
 NEON_BRIGHT = { hex = "#5BFFAD", role = "functions, h1" }
 
-[accent.mono]  # achromatic, a whisper of blue so it does not read as dead grey
-PAPER_DIM   = { hex = "#AAADB0", role = "selection wash, buttons, links" }
-PAPER       = { hex = "#EDF1F4", role = "keywords, tags, list bullets, active tab border" }
-PAPER_WHITE = { hex = "#F8FBFF", role = "functions, h1" }
+[accent.mono]  # glints where Neon glows; a whisper of blue so it does not read as dead grey
+GLINT_DIM   = { hex = "#AAADB0", role = "selection wash, buttons, links" }
+GLINT       = { hex = "#EDF1F4", role = "keywords, tags, list bullets, active tab border" }
+GLINT_BRIGHT = { hex = "#F8FBFF", role = "functions, h1" }
 
 [ansi]  # desaturated to sit inside the greyscale; does not vary with the accent
 ANSI_RED        = { hex = "#B5777D", role = "ANSI 1" }
@@ -51,49 +51,49 @@ GIT_MODIFIED = { hex = "#998B64", role = "modified and conflicted files, gutter"
 GIT_ADDED    = { hex = "#699964", role = "added files, gutter, diff wash" }
 
 # ─────────────────────────────────────────────────────────────── light
-# Each X_DARK is X's twin: same OKLCH hue and chroma, darkened to a capped
-# contrast on MIST. Changing a dark colour does not update its twin.
+# Each X_DAY is X's twin: same OKLCH hue and chroma, darkened to a capped
+# contrast on SMOG. Changing a dark colour does not update its twin.
 
-[light.ash]  # carries CHROME's tint; bed held at L* 84 because whiter glared
-FROST = { hex = "#D5D7DB", role = "window chrome" }
-MIST  = { hex = "#CFD2D6", role = "editor bed" }
-FOG   = { hex = "#C6C8CC", role = "hovers, suggest widget, line highlight" }
-CLOUD = { hex = "#B0B3B6", role = "inputs, selected rows; indent guides, scrollbar" }
+[light.sky]  # the city sky by day, in CHROME's tint; bed held at L* 84 because whiter glared
+HAZE = { hex = "#D5D7DB", role = "window chrome" }
+SMOG  = { hex = "#CFD2D6", role = "editor bed" }
+STEAM   = { hex = "#C6C8CC", role = "hovers, suggest widget, line highlight" }
+OVERCAST = { hex = "#B0B3B6", role = "inputs, selected rows; indent guides, scrollbar" }
 STORM = { hex = "#848589", role = "borders" }
 
-[light.ramp]  # ASH, SMOKE and SILVER sit too close to MIST to do their dark jobs
-ASH_DARK    = { hex = "#4A4E53", role = "parameters, sidebar, quotes" }
-SMOKE_DARK  = { hex = "#62666C", role = "operators, punctuation, inactive tabs" }
-SILVER_DARK = { hex = "#83868C", role = "comments, line numbers, fold marks" }
+[light.ramp]  # ASH, SMOKE and TITANIUM sit too close to SMOG to do their dark jobs
+ASH_DAY    = { hex = "#4A4E53", role = "parameters, sidebar, quotes" }
+SMOKE_DAY  = { hex = "#62666C", role = "operators, punctuation, inactive tabs" }
+TITANIUM_DAY = { hex = "#83868C", role = "comments, line numbers, fold marks" }
 
-[light.accent.neon]  # the glow does not survive onto paper; the hue does
-NEON_DIM_DARK    = { hex = "#006738", role = "selection wash, buttons, links" }
-NEON_DARK        = { hex = "#00542D", role = "keywords, tags, list bullets, active tab border" }
-NEON_BRIGHT_DARK = { hex = "#004327", role = "functions, h1" }
+[light.accent.neon]  # the glow does not survive daylight; the hue does
+NEON_DIM_DAY    = { hex = "#006738", role = "selection wash, buttons, links" }
+NEON_DAY        = { hex = "#00542D", role = "keywords, tags, list bullets, active tab border" }
+NEON_BRIGHT_DAY = { hex = "#004327", role = "functions, h1" }
 
 [light.ansi]  # bright is darker than normal: VS Code draws bold in bright
-ANSI_RED_DARK        = { hex = "#7C434A", role = "ANSI 1" }
-ANSI_RED_HI_DARK     = { hex = "#5F2831", role = "ANSI 9" }
-ANSI_GREEN_DARK      = { hex = "#295F26", role = "ANSI 2; Neon strings" }
-ANSI_GREEN_HI_DARK   = { hex = "#054405", role = "ANSI 10; Neon string escapes" }
-ANSI_YELLOW_DARK     = { hex = "#615226", role = "ANSI 3; Neon numbers" }
-ANSI_YELLOW_HI_DARK  = { hex = "#473806", role = "ANSI 11" }
-ANSI_BLUE_DARK       = { hex = "#3A5673", role = "ANSI 4" }
-ANSI_BLUE_HI_DARK    = { hex = "#1F3C58", role = "ANSI 12" }
-ANSI_MAGENTA_DARK    = { hex = "#71417C", role = "ANSI 5" }
-ANSI_MAGENTA_HI_DARK = { hex = "#562660", role = "ANSI 13" }
-ANSI_CYAN_DARK       = { hex = "#235B61", role = "ANSI 6" }
-ANSI_CYAN_HI_DARK    = { hex = "#004146", role = "ANSI 14" }
+ANSI_RED_DAY        = { hex = "#7C434A", role = "ANSI 1" }
+ANSI_RED_HI_DAY     = { hex = "#5F2831", role = "ANSI 9" }
+ANSI_GREEN_DAY      = { hex = "#295F26", role = "ANSI 2; Neon strings" }
+ANSI_GREEN_HI_DAY   = { hex = "#054405", role = "ANSI 10; Neon string escapes" }
+ANSI_YELLOW_DAY     = { hex = "#615226", role = "ANSI 3; Neon numbers" }
+ANSI_YELLOW_HI_DAY  = { hex = "#473806", role = "ANSI 11" }
+ANSI_BLUE_DAY       = { hex = "#3A5673", role = "ANSI 4" }
+ANSI_BLUE_HI_DAY    = { hex = "#1F3C58", role = "ANSI 12" }
+ANSI_MAGENTA_DAY    = { hex = "#71417C", role = "ANSI 5" }
+ANSI_MAGENTA_HI_DAY = { hex = "#562660", role = "ANSI 13" }
+ANSI_CYAN_DAY       = { hex = "#235B61", role = "ANSI 6" }
+ANSI_CYAN_HI_DAY    = { hex = "#004146", role = "ANSI 14" }
 
 [light.diagnostic]  # all three at 4.6:1, the most yellow and green reach before turning brown
-ERROR_DARK = { hex = "#9F3242", role = "errors, invalid tokens, removed diff lines" }
-WARN_DARK  = { hex = "#6E5600", role = "warnings, changed diff lines" }
-OK_DARK    = { hex = "#086800", role = "added diff lines, positive status" }
+ERROR_DAY = { hex = "#9F3242", role = "errors, invalid tokens, removed diff lines" }
+WARN_DAY  = { hex = "#6E5600", role = "warnings, changed diff lines" }
+OK_DAY    = { hex = "#086800", role = "added diff lines, positive status" }
 
 [light.git]
-GIT_DELETED_DARK  = { hex = "#865359", role = "deleted files, gutter, diff wash" }
-GIT_MODIFIED_DARK = { hex = "#665833", role = "modified and conflicted files, gutter" }
-GIT_ADDED_DARK    = { hex = "#366331", role = "added files, gutter, diff wash" }
+GIT_DELETED_DAY  = { hex = "#865359", role = "deleted files, gutter, diff wash" }
+GIT_MODIFIED_DAY = { hex = "#665833", role = "modified and conflicted files, gutter" }
+GIT_ADDED_DAY    = { hex = "#366331", role = "added files, gutter, diff wash" }
 
 # ─────────────────────────────────────────────────────────────── alpha
 
