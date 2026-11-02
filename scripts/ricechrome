@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Grade an image or video with the Chrome greys. Colours only.
+
+Geometry is never touched: resolution, frame rate, duration and audio pass through.
+The curve is chrome.toml's ten greys, so a tuned grey regrades the next wallpaper.
+"""
+import argparse, glob, os, pathlib, subprocess, sys, tomllib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Where each grey sat on the original wallpaper curve, darkest to lightest.
+STOPS = (0.00, 0.05, 0.11, 0.18, 0.27, 0.40, 0.53, 0.66, 0.82, 1.00)
+RAMP = tomllib.loads((ROOT / "chrome.toml").read_text())["ramp"]
+GRADE = os.environ.get("GRADE") or " ".join(
+    f"{at}/{v['hex']}" for at, v in zip(STOPS, RAMP.values(), strict=True))
+IMAGE_FORMATS = ("png_pipe", "image2", "jpeg_pipe", "webp_pipe", "bmp_pipe", "tiff_pipe")
+VIDEO_EXT = {".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v", ".gif"}
+
+
+def die(msg):
+    sys.exit(f"ricechrome: {msg}")
+
+
+def hex_to_unit(h):
+    h = h.lstrip("#")
+    if len(h) != 6 or any(c not in "0123456789abcdefABCDEF" for c in h):
+        die(f"bad colour in GRADE: {h!r}")
+    return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+
+
+def curve_filter(spec):
+    try:
+        pts = [(float(p.split("/")[0]), p.split("/")[1]) for p in spec.split()]
+    except (ValueError, IndexError):
+        die(f'bad GRADE: {spec!r}\nexpected e.g. "0/#06080E 0.5/#8E9298 1/#EFF2F5"')
+    if len(pts) < 2:
+        die("GRADE needs at least two points")
+    return "curves=" + ":".join(
+        f"{'rgb'[i]}='" + " ".join(f"{p:.2f}/{hex_to_unit(c)[i]:.4f}" for p, c in pts) + "'"
+        for i in range(3))
+
+
+def probe(path):
+    r = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height,pix_fmt,r_frame_rate:format=format_name",
+         "-of", "default=nw=1:nk=1", str(path)], capture_output=True, text=True)
+    if r.returncode:
+        die(f"cannot read {path}\n{r.stderr.strip()}")
+    f = r.stdout.split()
+    if len(f) < 5:
+        die(f"no video stream in {path}")
+    return int(f[0]), int(f[1]), f[2], f[3], f[4]
+
+
+def has_audio(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                        "stream=index", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+def vaapi_device():
+    for d in sorted(glob.glob("/dev/dri/renderD*")):
+        r = subprocess.run(["vainfo", "--display", "drm", "--device", d], capture_output=True)
+        if b"VAProfileH264High" in r.stdout and b"EncSlice" in r.stdout:
+            return d
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Apply the Chrome grade. Colours only, geometry untouched.")
+    ap.add_argument("inputs", nargs="+", help="image or video files")
+    ap.add_argument("-o", "--outdir", default=None,
+                    help="default: ~/Videos/chrome or ~/Pictures/chrome by input type")
+    ap.add_argument("-q", "--quality", type=int, default=18,
+                    help="video CQP/CRF, lower is better (default 18, visually lossless)")
+    ap.add_argument("--lossless", action="store_true",
+                    help="mathematically lossless video (libx264 -qp 0); files get very large")
+    ap.add_argument("--software", action="store_true", help="force libx264 instead of the GPU")
+    args = ap.parse_args()
+
+    curves = curve_filter(GRADE)
+    dev = None if (args.software or args.lossless) else vaapi_device()
+    print(f"grade {GRADE}")
+    print(f"encoder {'h264_vaapi on ' + dev if dev else 'libx264 (software)'}"
+          f"{' LOSSLESS' if args.lossless else ''}\n")
+
+    for src in args.inputs:
+        src = pathlib.Path(src).expanduser()
+        if not src.is_file():
+            print(f"  SKIP {src} (not a file)"); continue
+
+        vw, vh, pix, fps, fmt = probe(src)
+        is_image = fmt in IMAGE_FORMATS and src.suffix.lower() not in VIDEO_EXT
+
+        outdir = pathlib.Path(args.outdir).expanduser() if args.outdir else \
+            pathlib.Path.home() / ("Pictures/chrome" if is_image else "Videos/chrome")
+        outdir.mkdir(parents=True, exist_ok=True)
+        stem = src.stem.removesuffix("-live-wallpaper")
+        dest = outdir / f"{stem}-chrome{'.png' if is_image else src.suffix or '.mp4'}"
+        if dest.resolve() == src.resolve():
+            print(f"  SKIP {src.name} (would overwrite input)"); continue
+
+        print(f"  {src.name}")
+        # >8-bit sources keep their depth; H.264 High10 is software-only here.
+        deep = any(k in pix for k in ("10le", "10be", "12le", "12be", "16le", "16be"))
+        use_dev = dev and not deep
+
+        print(f"    {'image' if is_image else 'video'}  {vw}x{vh}  {pix}"
+              f"{'' if is_image else f'  {fps} fps'}  -> geometry unchanged")
+        if deep:
+            print(f"    {'16' if is_image else '10'}-bit preserved"
+                  f"{'' if is_image else ' (libx264 high10, GPU cannot do High10)'}")
+
+        if deep:
+            vf = (f"format=gray16le,format=gbrp16le,{curves}" if is_image
+                  else f"format=gray10le,format=gbrp10le,{curves},format=yuv420p10le")
+        else:
+            vf = f"format=gray,format=rgb24,{curves}"
+        base = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src)]
+
+        if is_image:
+            cmd = base + ["-vf", vf, "-frames:v", "1",
+                          "-pix_fmt", "rgb48be" if deep else "rgb24", str(dest)]
+        else:
+            amap = ["-map", "0:v:0"] + (["-map", "0:a", "-c:a", "copy"] if has_audio(src) else [])
+            if args.lossless:
+                enc = ["-c:v", "libx264", "-preset", "veryslow", "-qp", "0"]
+                fmt444 = ",format=yuv444p10le" if deep else ",format=yuv444p"
+                if deep: enc += ["-profile:v", "high444"]
+                cmd = base + amap + ["-vf", vf + fmt444] + enc + ["-movflags", "+faststart", str(dest)]
+            elif deep:
+                cmd = base + amap + ["-vf", vf, "-c:v", "libx264", "-profile:v", "high10",
+                                     "-preset", "medium", "-crf", str(args.quality),
+                                     "-movflags", "+faststart", str(dest)]
+            elif use_dev:
+                cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                       "-vaapi_device", dev, "-i", str(src)] + amap + \
+                      ["-vf", vf + ",format=nv12,hwupload", "-c:v", "h264_vaapi",
+                       "-rc_mode", "CQP", "-qp", str(args.quality), "-movflags", "+faststart", str(dest)]
+            else:
+                cmd = base + amap + ["-vf", vf + ",format=yuv420p", "-c:v", "libx264",
+                                     "-preset", "slow", "-crf", str(args.quality),
+                                     "-movflags", "+faststart", str(dest)]
+
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode or not dest.exists():
+            print(f"    FAILED\n{r.stderr.strip()[:400]}\n"); continue
+
+        ow, oh, *_ = probe(dest)
+        ok = "OK" if (ow, oh) == (vw, vh) else f"MISMATCH {ow}x{oh}"
+        print(f"    -> {dest}  ({dest.stat().st_size / 1048576:.1f} MB)  geometry {ok}\n")
+
+
+if __name__ == "__main__":
+    main()

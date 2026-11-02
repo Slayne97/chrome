@@ -92,4 +92,5 @@ comes from. Everything else (the accents, the terminal colours, the light twins)
 came later and was built around the greys.
 
 The curve is history now. The ten greys reproduce it within 2/255 per channel, so
-the palette can grade a new wallpaper on its own.
+the palette grades new wallpapers on its own: `scripts/ricechrome FILE` takes any
+image or video and needs `ffmpeg`.
