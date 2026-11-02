@@ -6,15 +6,15 @@
 # ─────────────────────────────────────────────────────────────── dark
 
 [ramp]  # ink to chrome: raw, burnt, polished; uneven on purpose, fine in the shadows
-VOID   = { hex = "#05080D", role = "deepest; window chrome behind everything" }
-INK    = { hex = "#0A0D13", role = "Heavy editor bed" }
-GRAPHITE  = { hex = "#101419", role = "Medium editor bed; Heavy widgets" }
-IRON   = { hex = "#191E23", role = "Medium widgets; Heavy inputs and selected rows" }
-STEEL  = { hex = "#2B3035", role = "Medium inputs; indent guides, scrollbar, rules" }
+VOID   = { hex = "#070B11", role = "deepest; window chrome behind everything", source = "her hair" }
+INK    = { hex = "#0B0F15", role = "Heavy editor bed", source = "the visor" }
+GRAPHITE  = { hex = "#11151B", role = "Medium editor bed; Heavy widgets", source = "the city to her left, in shadow" }
+IRON   = { hex = "#1A1E24", role = "Medium widgets; Heavy inputs and selected rows", source = "her hair, catching light" }
+STEEL  = { hex = "#2C3036", role = "Medium inputs; indent guides, scrollbar, rules", source = "the city to her right, lit" }
 ASH    = { hex = "#53585C", role = "comments, line numbers, fold marks; Medium borders", source = "her neck, in shadow" }
-SMOKE  = { hex = "#787D83", role = "operators, punctuation, inactive tabs, untracked files" }
+SMOKE  = { hex = "#7A7E84", role = "operators, punctuation, inactive tabs, untracked files", source = "the turn of her neck" }
 TITANIUM = { hex = "#999FA3", role = "parameters, dimmed prose", source = "her right cheek, in half-light" }
-PLATINUM  = { hex = "#C7CACF", role = "body text, cursor" }
+PLATINUM  = { hex = "#C5C9CF", role = "body text, cursor", source = "her chin" }
 CHROME = { hex = "#DADEE1", role = "brightest; active tab, bold, h1", source = "her left cheek, lit" }
 
 [accent.neon]  # the only thing that glows; rationed

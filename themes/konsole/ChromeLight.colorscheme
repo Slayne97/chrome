@@ -8,10 +8,10 @@ Color=198,200,204
 Color=213,215,219
 
 [Foreground]
-Color=43,48,53
+Color=44,48,54
 
 [ForegroundIntense]
-Color=10,13,19
+Color=11,15,21
 
 [ForegroundFaint]
 Color=98,102,108
@@ -80,13 +80,13 @@ Color=0,65,70
 Color=35,91,97
 
 [Color7]
-Color=43,48,53
+Color=44,48,54
 
 [Color7Intense]
-Color=10,13,19
+Color=11,15,21
 
 [Color7Faint]
-Color=43,48,53
+Color=44,48,54
 
 [General]
 Anchor=0.5,0.5

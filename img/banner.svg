@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220">
 <clipPath id="r"><rect width="900" height="220" rx="12"/></clipPath>
 <g clip-path="url(#r)">
-<rect width="900" height="220" fill="#0A0D13"/>
-<rect x="0.0" y="196" width="90.5" height="24" fill="#05080D"/>
-<rect x="90.0" y="196" width="90.5" height="24" fill="#0A0D13"/>
-<rect x="180.0" y="196" width="90.5" height="24" fill="#101419"/>
-<rect x="270.0" y="196" width="90.5" height="24" fill="#191E23"/>
-<rect x="360.0" y="196" width="90.5" height="24" fill="#2B3035"/>
+<rect width="900" height="220" fill="#0B0F15"/>
+<rect x="0.0" y="196" width="90.5" height="24" fill="#070B11"/>
+<rect x="90.0" y="196" width="90.5" height="24" fill="#0B0F15"/>
+<rect x="180.0" y="196" width="90.5" height="24" fill="#11151B"/>
+<rect x="270.0" y="196" width="90.5" height="24" fill="#1A1E24"/>
+<rect x="360.0" y="196" width="90.5" height="24" fill="#2C3036"/>
 <rect x="450.0" y="196" width="90.5" height="24" fill="#53585C"/>
-<rect x="540.0" y="196" width="90.5" height="24" fill="#787D83"/>
+<rect x="540.0" y="196" width="90.5" height="24" fill="#7A7E84"/>
 <rect x="630.0" y="196" width="90.5" height="24" fill="#999FA3"/>
-<rect x="720.0" y="196" width="90.5" height="24" fill="#C7CACF"/>
+<rect x="720.0" y="196" width="90.5" height="24" fill="#C5C9CF"/>
 <rect x="810.0" y="196" width="90.5" height="24" fill="#DADEE1"/>
 </g>
 <text x="48.0" y="100.0" fill="#DADEE1" font-size="64" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" letter-spacing="2">chrome</text>
-<text x="52.0" y="138.0" fill="#787D83" font-size="17" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">cyberpunk, in monochrome</text>
+<text x="52.0" y="138.0" fill="#7A7E84" font-size="17" font-family="'Monaspace Argon', 'Monaspace Argon NF', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">cyberpunk, in monochrome</text>
 <rect x="52" y="158" width="56" height="4" fill="#35F293"/>
 </svg>

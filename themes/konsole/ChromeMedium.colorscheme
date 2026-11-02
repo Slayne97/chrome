@@ -1,29 +1,29 @@
 [Background]
-Color=16,20,25
+Color=17,21,27
 
 [BackgroundIntense]
-Color=25,30,35
+Color=26,30,36
 
 [BackgroundFaint]
-Color=10,13,19
+Color=11,15,21
 
 [Foreground]
-Color=199,202,207
+Color=197,201,207
 
 [ForegroundIntense]
 Color=218,222,225
 
 [ForegroundFaint]
-Color=120,125,131
+Color=122,126,132
 
 [Color0]
-Color=10,13,19
+Color=11,15,21
 
 [Color0Intense]
-Color=43,48,53
+Color=44,48,54
 
 [Color0Faint]
-Color=10,13,19
+Color=11,15,21
 
 [Color1]
 Color=181,119,125
@@ -80,13 +80,13 @@ Color=153,213,219
 Color=119,175,181
 
 [Color7]
-Color=199,202,207
+Color=197,201,207
 
 [Color7Intense]
 Color=218,222,225
 
 [Color7Faint]
-Color=199,202,207
+Color=197,201,207
 
 [General]
 Anchor=0.5,0.5

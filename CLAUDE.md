@@ -21,7 +21,8 @@ The scripts are run from the repo (`scripts/ricetheme`), never put on `$PATH`.
 
 The README's five Rules define the palette. A tweak that breaks one is wrong even if it
 looks better. Store only hex, role and `source` in the toml; L\* and contrast are computed.
-Greys are being matched one by one to parts of the wallpaper; `source` names the part.
+Every grey is matched to a part of the wallpaper; `source` names the part. Keep the
+dark steps at 2 L\* or more where a surface sits on another, or the edge disappears.
 
 ## Changing a colour
 
@@ -41,7 +42,7 @@ Greys are being matched one by one to parts of the wallpaper; `source` names the
 ## Rules in the code
 
 - Text colour comes from the backdrop's mode through `INKS`. Never put a ramp colour like `p.PLATINUM` straight into `build()`, `kde_scheme()` or the Konsole loop: right in dark, wrong in light.
-- The ramp is unevenly spaced on purpose: `VOID`→`STEEL` steps +1.5, +2.5, +4.8, +8.6 L\*, `ASH` upward +15, +13, +16, +7 since the greys moved to the wallpaper samples.
+- The ramp is unevenly spaced on purpose: `VOID`→`STEEL` steps +1.3, +2.4, +4.5, +8.6 L\*, `ASH` upward +16, +12, +16, +7.
 - Plasma runs opposite to an editor: `bed` is View, `raise1` Window, `raise2` Button.
 
 ## Naming
